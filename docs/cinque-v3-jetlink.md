@@ -2,8 +2,8 @@
 
 Base: upstream `zoompilot/zoompilot` branch `jetson-trt`, commit
 `bcb49d740eb7f7181c2c4aba6de5177b03f88ba3`.
-Local branch: `cinque-v3-jetson-trt`.
-Server checkout: `/home/dylan/jetlink-cinque-v3`, branch `cinque-v3-nvidia`.
+Local branch: `cv3`.
+Server checkout: `/home/dylan/jetlink-cinque-v3`, branch `cv3`.
 The `jetlink_repo` gitlink pins the server/client package used by this integration.
 
 The [server integration notes](../jetlink_repo/docs/cinque-v3.md) contain the
@@ -21,38 +21,55 @@ Changes are limited to the Jetlink client, its dependency, and tests/documentati
   inference server. Legacy models keep their previous-feature feedback.
 * The internal model, controls, vehicle integrations and fallback stay unchanged.
 
-## Selecting V3
+## Install and select V3
 
-The external sunnypilot model-manager catalog does not yet list V3. This branch
-adds it to Jetlink's local catalog and makes it the fallback/default for Jetlink,
-while honoring any persisted model selection. To explicitly test V3 without
-rewriting the stored selection, set this in the comma's launch environment so
-both jetlinkd and modeld inherit it:
+Install **`SWE-in-Training/cv3`** on the comma 4. This resolves to
+`https://installer.comma.ai/SWE-in-Training/cv3`, which installs the `cv3`
+branch of `SWE-in-Training/openpilot`.
+
+Enable Jetlink in the accelerator settings. On sunnylink, open the device's
+Models page, refresh it, choose **Big Models**, and select
+**Cinque V3 (Jetlink NVIDIA)** while parked. The device publishes the branch's
+catalog URL in `ModelManager_ActiveJson`; both the model manager and sunnylink
+read the same fourteen-entry catalog. The existing thirteen models remain.
+The big-model catalog refreshes on manager startup so an old branch's cached
+catalog cannot hide V3 for an hour. The old cache remains the offline fallback.
+
+No launch override is required. If you previously set `JETLINK_MODEL_REF`, unset
+it so the picker controls selection. The override remains a diagnostic option.
+V3 is Jetlink-only; its ONNX is provisioned by the accelerator, and the catalog
+does not advertise an AMD/native model artifact. The internal model is unchanged.
+
+## NVIDIA PC
+
+Server source and Dockerfile:
+<https://github.com/SWE-in-Training/jetlink/tree/cv3>.
+The Jetlink submodule URL points to that repository and pins its tested commit.
 
 ```sh
-export JETLINK_MODEL_REF=c6d13eb723e0f6eee47ea7d56e47a700fba21380
+git clone -b cv3 https://github.com/SWE-in-Training/jetlink.git
+cd jetlink
+docker build -f docker/Dockerfile.cv3 -t jetlink:cv3 .
+./scripts/install-cv3-desktop.sh
 ```
 
-Unset `JETLINK_MODEL_REF` to return to normal model-manager selection. The
-internal-GPU model is independent of this override. An unlisted ref follows
-existing behavior: log the missing selection and use the Jetlink default.
+Open **Jetlink CV3** on the desktop. The terminal runs the USB inference server;
+**Ctrl+C** stops it. It uses `~/jetlink-cv3-cache`. The old desktop icon,
+`start-jetlink.sh`, and `jetlink-cache` are unchanged.
 
-## Validation and installation status
+## Validation
 
-The server's V3 build, NVIDIA execution, TCP framing, independent CPU parity,
-legacy inference and reset checks passed. The changed comma-side adapter and
-catalog/download paths were tested with device services mocked; no camera/GPU
-warp or on-vehicle build was exercised. Server tests: 380 passed / 9 skipped.
-Client tests: 76 passed plus 2 subtests. Changed files passed Ruff.
+The server's fresh V3 build, NVIDIA execution, TCP framing, independent CPU
+parity, legacy inference and reset checks passed. Server tests: 380 passed /
+9 skipped. Client helper/adapter tests: 76 passed plus 2 subtests, with device
+services mocked. Two catalog tests passed, and the actual C4 Cap'n Proto parser
+and model-manager selection method accepted the catalog and stored the V3 ref
+in the big-model slot. Sunnylink frontend source was checked at
+`7edbc84f605e36dcf1f761401b3e3065e6b64e11`: it reads the advertised catalog URL
+and sends the selected ref using `ModelManager_DownloadRef`.
 
-Both integration branches and the submodule commit are local and unpushed.
-Before a remote device can clone this branch, publish the Jetlink commit in a
-repository accessible to that device and update `.gitmodules` to that repository
-if it differs from zoompilot/jetlink. Do not point a remote installation at an
-unpublished submodule commit. The local clone is already populated and usable.
-
-The separately tagged local NVIDIA image is `jetlink:cinque-v3-nvidia`; its
-localhost smoke test loaded V3 and served three finite 18,452-value responses.
-The temporary test container was stopped. The isolated ready-to-run cache is
-`/home/dylan/jetlink-cinque-v3/validation/server-cache`. The original
-`/home/dylan/jetlink-cache`, startup script and running services were not changed.
+The reproducible image built locally and served three finite GPU inference
+responses. The installed desktop icon launched the USB server; it preloaded
+V3 and waited for the comma gadget. Camera warp, a complete C4 build, live
+sunnylink rendering, and physical USB communication still require the device
+installation and connection. No vehicle test has been claimed.

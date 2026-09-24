@@ -157,7 +157,7 @@ class ModelCache:
 class ModelFetcher:
   """Handles fetching and caching of model data from remote source"""
   MODEL_URL = "https://raw.githubusercontent.com/sunnypilot/sunnypilot-models/refs/heads/gh-pages/docs/driving_models_v22.json"
-  MODEL_URL_CHESTNUT = "https://raw.githubusercontent.com/sunnypilot/sunnypilot-models/refs/heads/gh-pages/docs/driving_models_chestnut_v25.json"
+  MODEL_URL_CHESTNUT = "https://raw.githubusercontent.com/SWE-in-Training/openpilot/cv3/openpilot/sunnypilot/models/catalogs/chestnut_cv3.json"
 
   MODEL_SOURCES = {
     "qcom": (MODEL_URL, ""),
@@ -172,6 +172,10 @@ class ModelFetcher:
       for source, (_, suffix) in self.MODEL_SOURCES.items()
     }
     self._refetched: set[str] = set()
+    # A previous branch may have a still-fresh upstream catalog without V3.
+    # Refresh this branch's big-model catalog on startup, retaining the old
+    # cached data as the existing offline fallback.
+    self.params.put("ModelManager_LastSyncTime_Chestnut", 0, block=True)
     self.params.put("ModelManager_ActiveJson", {
       "qcom": self.MODEL_URL,
       "chestnut": self.MODEL_URL_CHESTNUT,
