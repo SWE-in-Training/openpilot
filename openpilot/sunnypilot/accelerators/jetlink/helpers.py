@@ -49,7 +49,10 @@ def __getattr__(name: str):
 from openpilot.common.hardware.hw import Paths
 from openpilot.common.params import Params
 from openpilot.common.swaglog import cloudlog
-from openpilot.sunnypilot.models.model_name import DEFAULT_BIG_MODEL_REF
+from jetlink.models import CINQUE_V3_REF, CINQUE_V3_SHA256, CINQUE_V3_SIZE
+
+# Default only for this Jetlink experiment; the internal model stays unchanged.
+DEFAULT_BIG_MODEL_REF = CINQUE_V3_REF
 
 # none of these are CLEAR_ON_MANAGER_START: readiness must survive a reboot or
 # every ignition rebuilds a 160 s engine
@@ -190,19 +193,23 @@ def catalog() -> list[dict]:
              and int(b.get('minimum_selector_version', 0)) == REQUIRED_JSON_VERSION]
   except Exception:
     cloudlog.exception("jetlink: could not read the big-model catalog")
-    return []
+    found = []
   found.sort(key=lambda b: int(b.get('index', 0)), reverse=True)
-  return [{'name': str(b.get('display_name') or b['ref'][:10]), 'ref': b['ref']} for b in found]
+  models = [{'name': str(b.get('display_name') or b['ref'][:10]), 'ref': b['ref']} for b in found]
+  return [{'name': 'Cinque V3', 'ref': CINQUE_V3_REF}] + [m for m in models if m['ref'] != CINQUE_V3_REF]
 
 
 def pointers() -> dict[str, dict]:
   value = _get(P_POINTERS)
-  return value if isinstance(value, dict) else {}
+  return {**(value if isinstance(value, dict) else {}),
+          CINQUE_V3_REF: {'oid': CINQUE_V3_SHA256, 'size': CINQUE_V3_SIZE}}
 
 
 def fetch_pointer(ref: str) -> tuple[str, int]:
   """The oid and size of the ONNX at a comma commit."""
   from openpilot.sunnypilot.accelerators.jetlink import lfs
+  if ref == CINQUE_V3_REF:
+    return CINQUE_V3_SHA256, CINQUE_V3_SIZE
   with urllib.request.urlopen(POINTER_URL.format(ref=ref), timeout=POINTER_TIMEOUT) as response:
     text = response.read(4096).decode()
   parsed = lfs.parse_pointer_text(text)
@@ -245,6 +252,10 @@ def model_index() -> list[dict]:
 def selected_ref() -> str | None:
   """The big-model slot's pick. The raw dict, not a parsed bundle, and memoised:
   the slot is the model manager's to validate, and the UI asks every frame."""
+  # Optional experiment selection without rewriting the model manager's slot.
+  override = os.environ.get('JETLINK_MODEL_REF')
+  if override:
+    return override
   global _slot_cache
   now = time.monotonic()
   if _slot_cache is not None and now - _slot_cache[0] < INDEX_TTL:

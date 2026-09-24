@@ -166,6 +166,10 @@ def fetch_oid(oid: str, size: int, dest: Path, repo_root: Path,
   if dest.is_file() and dest.stat().st_size == size:
     return dest
 
+  from jetlink.models import CINQUE_V3_SHA256, CINQUE_V3_SIZE, CINQUE_V3_URL
+  if oid == CINQUE_V3_SHA256 and size == CINQUE_V3_SIZE:
+    return download(CINQUE_V3_URL, oid, size, dest, progress=progress, should_stop=should_stop)
+
   for endpoint in endpoints(repo_root):
     href = resolve(endpoint, oid, size)
     if href is None:

@@ -68,14 +68,14 @@ class JetlinkModelState(ModelStateBase):
 
     # make_warp is sized in NV12 pixels and the model input after deinterleave,
     # so img (1, 12, 128, 256) is a 512x256 warp, MEDMODEL_INPUT_SIZE
-    img_h, img_w = spec.input_shapes['img'][2:]
+    img_h, img_w = spec.model_hw
     # a warm warp is handed in when there is one: the first call costs ~2 s and
     # this can run on modeld's frame thread (warp_cache.warm)
     self.warp = warp if warp is not None else warp_cache.load_warp(cam_w, cam_h, img_w * 2, img_h * 2)
 
     self.input_shapes = spec.input_shapes
     self.output_slices = spec.output_slices
-    self.vision_input_names = [k for k in spec.input_shapes if 'img' in k]
+    self.vision_input_names = ['img', 'big_img']
     # from the spec, not ModelConstants: the server derives its history stride
     # from the same field
     self.frame_skip = spec.frame_skip
@@ -170,7 +170,8 @@ class JetlinkModelState(ModelStateBase):
     # the non-finite check runs on the server (Status.NOT_FINITE -> LinkError),
     # so modeld's big->small failover fires as it does for a chestnut
     outputs_dict = self.parser.parse_outputs(self.slice_outputs(model_output, self.output_slices))
-    self.npy['prev_feat'][:] = model_output[self.output_slices['hidden_state']]
+    if 'prev_feat' in self.npy:
+      self.npy['prev_feat'][:] = model_output[self.output_slices['hidden_state']]
     if SEND_RAW_PRED:
       outputs_dict['raw_pred'] = model_output.copy()
     return outputs_dict

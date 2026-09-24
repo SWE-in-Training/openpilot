@@ -11,6 +11,9 @@ from pathlib import Path
 from unittest import mock
 
 from openpilot.sunnypilot.accelerators.jetlink import gadget, helpers
+from jetlink.models import CINQUE_V3_REF
+
+V3 = {'name': 'Cinque V3', 'ref': CINQUE_V3_REF}
 
 
 class TestGadgetStatus(unittest.TestCase):
@@ -191,24 +194,24 @@ class TestCatalog(unittest.TestCase):
 
   def test_newest_first_with_names(self):
     catalog_param(bundle(REF_A, 'Alpha (September 04, 2026)', 3), bundle(REF_B, 'Beta', 9))
-    self.assertEqual(helpers.catalog(), [{'name': 'Beta', 'ref': REF_B}, {'name': 'Alpha (September 04, 2026)', 'ref': REF_A}])
+    self.assertEqual(helpers.catalog(), [V3, {'name': 'Beta', 'ref': REF_B}, {'name': 'Alpha (September 04, 2026)', 'ref': REF_A}])
 
   def test_only_commits_of_this_selector_version(self):
     # a bundle without a comma commit has no ONNX to find; one for another
     # selector version is one the model manager itself would not list
     catalog_param(bundle('not-a-commit', 'Odd', 5), bundle(REF_A, 'Alpha', 1), {'display_name': 'Blank'},
                   bundle(REF_C, 'Gamma', 7, version=18))
-    self.assertEqual([b['ref'] for b in helpers.catalog()], [REF_A])
+    self.assertEqual([b['ref'] for b in helpers.catalog()], [CINQUE_V3_REF, REF_A])
 
-  def test_no_catalog_yet_is_empty(self):
+  def test_no_catalog_yet_still_has_pinned_v3(self):
     catalog_param()
-    self.assertEqual(helpers.catalog(), [])
+    self.assertEqual(helpers.catalog(), [V3])
 
-  def test_an_unreadable_catalog_is_empty_not_an_error(self):
+  def test_an_unreadable_catalog_still_has_pinned_v3(self):
     # read from the UI's param thread, where an exception takes the panel down
     params = mock.patch.object(helpers, 'params').start()
     params.return_value.get.side_effect = RuntimeError('no params')
-    self.assertEqual(helpers.catalog(), [])
+    self.assertEqual(helpers.catalog(), [V3])
 
 
 class TestModelIndex(unittest.TestCase):
@@ -453,3 +456,15 @@ class TestShippedModelPath(unittest.TestCase):
   def test_no_model_chosen_is_no_path(self):
     with mock.patch.object(helpers, 'selected_model', return_value=None):
       assert helpers.shipped_model_path() is None
+
+
+class TestGraphHistorySelection(unittest.TestCase):
+  def test_explicit_experiment_ref_does_not_read_or_change_device_selection(self):
+    with mock.patch.dict('os.environ', {'JETLINK_MODEL_REF': CINQUE_V3_REF}), \
+         mock.patch.object(helpers, '_get', side_effect=AssertionError('stored selection touched')):
+      self.assertEqual(helpers.selected_ref(), CINQUE_V3_REF)
+
+  def test_pinned_v3_pointer_needs_no_network(self):
+    from jetlink.models import CINQUE_V3_SHA256, CINQUE_V3_SIZE
+    with mock.patch.object(helpers.urllib.request, 'urlopen', side_effect=AssertionError('network')):
+      self.assertEqual(helpers.fetch_pointer(CINQUE_V3_REF), (CINQUE_V3_SHA256, CINQUE_V3_SIZE))
