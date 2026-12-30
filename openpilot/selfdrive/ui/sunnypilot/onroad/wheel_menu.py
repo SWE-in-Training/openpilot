@@ -42,6 +42,7 @@ ROW = 1.45                            # row height, in text sizes
 PAD = 0.4                             # panel padding, in text sizes
 PILL_TEXT = 0.8                       # pill text, of the menu's text size
 STATES_EVERY = 15                     # frames between reads of the favorites' values
+NOTE_READ_EVERY = 5                   # and while a pick's note shows: card's write lands a few frames after the pick
 ADJUST_HINT = "up/down change, distance saves"
 
 
@@ -106,7 +107,9 @@ class WheelMenuOverlay(Widget):
         return
       rows = self._rows(wm)
       self._frame += 1
-      if (wm.open and self._frame % STATES_EVERY == 0) or (rows and not self._values):
+      noting = not wm.open and wm.picked >= 0 and wm.pickedFrames < PICKED_SHOW_FRAMES
+      if (wm.open and self._frame % STATES_EVERY == 0) or (noting and self._frame % NOTE_READ_EVERY == 0) \
+         or (rows and not self._values):
         self._read_values(rows)
       picked_frames = int(wm.pickedFrames)
       new_pick = wm.picked >= 0 and picked_frames < self._last_picked_frames

@@ -201,3 +201,19 @@ def test_an_unknown_favorite_id_is_skipped(overlay):
   mp.setattr(ui_state, "sm", wheel(True, 0, favorites=[250, 2, 3, 4]), raising=False)
   _draw(o, 800, 400)
   assert not o._failed
+
+
+def test_a_picked_toggle_shows_its_new_value_once_card_has_written_it(overlay):
+  # card writes in the background, so the value is still the old one on the pick's first frames
+  RAINBOW = 1  # row of RainbowMode (id 2) in FAVS
+  o, _, ui_state, mp = overlay
+  ui_state.params.put_bool("RainbowMode", False, block=True)
+  mp.setattr(ui_state, "sm", wheel(False, 0, RAINBOW, 0), raising=False)
+  _draw(o, 800, 400)
+  assert o._values["RainbowMode"] is False
+  ui_state.params.put_bool("RainbowMode", True, block=True)  # card's write lands
+  for frames in range(1, 12):
+    mp.setattr(ui_state, "sm", wheel(False, 0, RAINBOW, frames), raising=False)
+    _draw(o, 800, 400)
+  assert o._values["RainbowMode"] is True
+  assert not o._failed
