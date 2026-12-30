@@ -28,7 +28,7 @@ NOT_IN_MOTION = ("offroad_only", "not_engaged")
 # WheelMenu (picking it would close the menu for good), and device and service settings no one changes from the wheel
 # (DeviceBootMode, MaxTimeOffroad, OnroadUploads, EnableGithubRunner, EnableCopyparty, QuickBootToggle,
 # ShowAdvancedControls).
-IDS: dict[int, str] = {
+_ALL_IDS: dict[int, str] = {
   1: "ExperimentalModeSetSpeed", 2: "RainbowMode", 3: "HomeShowActiveModel", BOOKMARK_ID: BOOKMARK_KEY,
   5: "LongitudinalPersonality", 6: "StopSignAssist", 7: "StopSignDistance", 8: "StopSignQueueGap",
   9: "CurveSpeedProfile", 10: "SpeedLimitMode", 11: "SpeedLimitPolicy", 12: "SpeedLimitOffsetType",
@@ -44,6 +44,11 @@ IDS: dict[int, str] = {
   47: "DevUIInfo", 48: "TrueVEgoUI", 49: "HideVEgoUI", 50: "GreenLightAlert", 51: "LeadDepartAlert",
   52: "IsLdwEnabled", 53: "AlwaysOnDM", 54: "IsMetric", 55: "QuietMode", 56: "NavigationEnabled", 57: "ShowDebugInfo",
 }
+# Taken off the pickers after a first look from the wheel (2026-12-30): display, blind spot, blinker, nudge and
+# button-step settings no one changes while driving. Their ids stay retired, never reused; a slot set to one takes
+# its default.
+RETIRED = (14, 15, 16, 18, 19, 22, 23, 24, 25, 33, 34, 35, 36, 37, 38, 42, 44, 45, 49, 53, 54)
+IDS: dict[int, str] = {i: key for i, key in _ALL_IDS.items() if i not in RETIRED}
 DEFAULT_FAVORITES = (1, 2, 3, BOOKMARK_ID, NONE_ID, NONE_ID, NONE_ID, NONE_ID)
 
 LABELS: dict[str, str] = {  # short labels where sunnylink's titles don't fit a row

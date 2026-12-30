@@ -54,3 +54,12 @@ def test_a_missing_settings_file_leaves_only_the_bookmark(tmp_path):
   bad.write_text("{")
   assert set(load_catalog(str(bad))) == {BOOKMARK_ID}
   json.dumps({})
+
+
+def test_retired_favorites_are_off_the_pickers_and_never_reused():
+  from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import RETIRED
+  meta = settings_meta()
+  assert not set(RETIRED) & set(IDS) and NONE_ID not in RETIRED and BOOKMARK_ID not in RETIRED
+  for param in FAVORITE_PARAMS:
+    assert not {o["value"] for o in meta[param]["options"]} & set(RETIRED), param
+  assert len(IDS) == 57 - len(RETIRED)

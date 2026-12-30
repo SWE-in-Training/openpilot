@@ -2066,36 +2066,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -2118,20 +2090,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -2178,32 +2138,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -2222,10 +2162,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -2234,20 +2170,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -2256,10 +2180,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -2280,10 +2200,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -2318,36 +2234,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -2370,20 +2258,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -2430,32 +2306,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -2474,10 +2330,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -2486,20 +2338,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -2508,10 +2348,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -2532,10 +2368,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -2570,36 +2402,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -2622,20 +2426,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -2682,32 +2474,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -2726,10 +2498,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -2738,20 +2506,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -2760,10 +2516,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -2784,10 +2536,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -2822,36 +2570,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -2874,20 +2594,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -2934,32 +2642,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -2978,10 +2666,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -2990,20 +2674,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -3012,10 +2684,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -3036,10 +2704,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -3074,36 +2738,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -3126,20 +2762,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -3186,32 +2810,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -3230,10 +2834,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -3242,20 +2842,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -3264,10 +2852,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -3288,10 +2872,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -3326,36 +2906,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -3378,20 +2930,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -3438,32 +2978,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -3482,10 +3002,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -3494,20 +3010,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -3516,10 +3020,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -3540,10 +3040,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -3578,36 +3074,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -3630,20 +3098,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -3690,32 +3146,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -3734,10 +3170,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -3746,20 +3178,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -3768,10 +3188,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -3792,10 +3208,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,
@@ -3830,36 +3242,8 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 45,
-                      "label": "Accel bar"
-                    },
-                    {
-                      "value": 53,
-                      "label": "Always-on DM"
-                    },
-                    {
                       "value": 17,
                       "label": "Auto lane change"
-                    },
-                    {
-                      "value": 38,
-                      "label": "Blind spot"
-                    },
-                    {
-                      "value": 22,
-                      "label": "Blind spot delay"
-                    },
-                    {
-                      "value": 24,
-                      "label": "Blinker pause under"
-                    },
-                    {
-                      "value": 23,
-                      "label": "Blinker pauses steer"
-                    },
-                    {
-                      "value": 34,
-                      "label": "Brightness delay"
                     },
                     {
                       "value": 32,
@@ -3882,20 +3266,8 @@
                       "label": "Developer UI"
                     },
                     {
-                      "value": 16,
-                      "label": "Gas disengages"
-                    },
-                    {
                       "value": 50,
                       "label": "Green light alert"
-                    },
-                    {
-                      "value": 49,
-                      "label": "Hide speed"
-                    },
-                    {
-                      "value": 35,
-                      "label": "Interactivity"
                     },
                     {
                       "value": 26,
@@ -3942,32 +3314,12 @@
                       "label": "Live steer delay"
                     },
                     {
-                      "value": 15,
-                      "label": "Long press step"
-                    },
-                    {
-                      "value": 54,
-                      "label": "Metric"
-                    },
-                    {
                       "value": 3,
                       "label": "Model on home"
                     },
                     {
                       "value": 56,
                       "label": "Navigation"
-                    },
-                    {
-                      "value": 18,
-                      "label": "Nudge under"
-                    },
-                    {
-                      "value": 19,
-                      "label": "Nudge under speed"
-                    },
-                    {
-                      "value": 33,
-                      "label": "Onroad brightness"
                     },
                     {
                       "value": 5,
@@ -3986,10 +3338,6 @@
                       "label": "Rainbow mode"
                     },
                     {
-                      "value": 25,
-                      "label": "Re-engage delay"
-                    },
-                    {
                       "value": 20,
                       "label": "Road edge block"
                     },
@@ -3998,20 +3346,8 @@
                       "label": "Road name"
                     },
                     {
-                      "value": 37,
-                      "label": "Saver duration"
-                    },
-                    {
-                      "value": 36,
-                      "label": "Screen saver"
-                    },
-                    {
                       "value": 1,
                       "label": "Set Speed Assist"
-                    },
-                    {
-                      "value": 14,
-                      "label": "Short press step"
                     },
                     {
                       "value": 27,
@@ -4020,10 +3356,6 @@
                     {
                       "value": 10,
                       "label": "Speed limit"
-                    },
-                    {
-                      "value": 44,
-                      "label": "Standstill timer"
                     },
                     {
                       "value": 31,
@@ -4044,10 +3376,6 @@
                     {
                       "value": 48,
                       "label": "True speed"
-                    },
-                    {
-                      "value": 42,
-                      "label": "Turn signals"
                     },
                     {
                       "value": 57,

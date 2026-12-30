@@ -190,7 +190,7 @@ def test_the_state_is_on_a_solid_pill_beside_its_label(overlay, monkeypatch, w, 
     assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h
 
 
-LONGEST = [32, 13, 33, 47]  # Camera offset, Limit offset, Onroad brightness, Developer UI: long labels and values
+LONGEST = [32, 13, 12, 47]  # Camera offset, Limit offset, Limit offset type, Developer UI: long labels and values
 
 
 @pytest.mark.parametrize("w,h", SIZES)

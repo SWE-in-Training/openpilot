@@ -425,3 +425,8 @@ def test_up_to_eight_favorites_in_any_slots():
 def test_a_bad_id_in_a_new_slot_is_left_out_not_a_bookmark():
   m = menu(WheelMenuFavorite5=999)
   assert [e.key for e in m.items] == ["ExperimentalModeSetSpeed", "RainbowMode", "HomeShowActiveModel", "bookmark"]
+
+
+def test_a_slot_set_to_a_retired_favorite_takes_its_default():
+  m = menu(WheelMenuFavorite1=54, WheelMenuFavorite5=45)  # Metric and Accel bar, taken off the pickers
+  assert [e.key for e in m.items] == ["ExperimentalModeSetSpeed", "RainbowMode", "HomeShowActiveModel", "bookmark"]
