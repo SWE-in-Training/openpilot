@@ -2030,7 +2030,7 @@
               "key": "WheelMenu",
               "widget": "toggle",
               "title": "Steering Wheel Menu",
-              "description": "Hold the distance button for a menu over the camera view with your four favorites (set below). Up and down move through it, the distance button picks. It closes after 4 seconds without a press.",
+              "description": "Hold the distance button for a menu over the camera view with your four favorites (pick them in Wheel Menu Favorites). Up and down move through it, the distance button picks. It closes after 4 seconds without a press.",
               "enablement": [
                 {
                   "type": "capability",
@@ -2038,996 +2038,1010 @@
                   "equals": true
                 }
               ]
-            },
+            }
+          ],
+          "sub_panels": [
             {
-              "key": "WheelMenuFavorite1",
-              "widget": "option",
-              "title": "Wheel Menu Favorite 1",
-              "description": "The steering wheel menu shows four favorites, top to bottom. Only settings that can be changed while driving are offered. A favorite with a range or options opens when picked; up and down change it and the distance button saves it.",
-              "options": [
-                {
-                  "value": 4,
-                  "label": "Drop a bookmark"
-                },
-                {
-                  "value": 45,
-                  "label": "Accel bar"
-                },
-                {
-                  "value": 53,
-                  "label": "Always-on DM"
-                },
-                {
-                  "value": 17,
-                  "label": "Auto lane change"
-                },
-                {
-                  "value": 38,
-                  "label": "Blind spot"
-                },
-                {
-                  "value": 22,
-                  "label": "Blind spot delay"
-                },
-                {
-                  "value": 24,
-                  "label": "Blinker pause under"
-                },
-                {
-                  "value": 23,
-                  "label": "Blinker pauses steer"
-                },
-                {
-                  "value": 34,
-                  "label": "Brightness delay"
-                },
-                {
-                  "value": 32,
-                  "label": "Camera offset"
-                },
-                {
-                  "value": 46,
-                  "label": "Chevron metrics"
-                },
-                {
-                  "value": 41,
-                  "label": "Confidence ball"
-                },
-                {
-                  "value": 9,
-                  "label": "Curve speed"
-                },
-                {
-                  "value": 47,
-                  "label": "Developer UI"
-                },
-                {
-                  "value": 16,
-                  "label": "Gas disengages"
-                },
-                {
-                  "value": 50,
-                  "label": "Green light alert"
-                },
-                {
-                  "value": 49,
-                  "label": "Hide speed"
-                },
-                {
-                  "value": 35,
-                  "label": "Interactivity"
-                },
-                {
-                  "value": 26,
-                  "label": "Lane center assist"
-                },
-                {
-                  "value": 40,
-                  "label": "Lane center gauge"
-                },
-                {
-                  "value": 21,
-                  "label": "Lane change smooth"
-                },
-                {
-                  "value": 52,
-                  "label": "Lane departure warn"
-                },
-                {
-                  "value": 28,
-                  "label": "Lane turn desires"
-                },
-                {
-                  "value": 29,
-                  "label": "Lane turn speed"
-                },
-                {
-                  "value": 51,
-                  "label": "Lead depart alert"
-                },
-                {
-                  "value": 13,
-                  "label": "Limit offset"
-                },
-                {
-                  "value": 12,
-                  "label": "Limit offset type"
-                },
-                {
-                  "value": 11,
-                  "label": "Limit source"
-                },
-                {
-                  "value": 30,
-                  "label": "Live steer delay"
-                },
-                {
-                  "value": 15,
-                  "label": "Long press step"
-                },
-                {
-                  "value": 54,
-                  "label": "Metric"
-                },
-                {
-                  "value": 3,
-                  "label": "Model on home"
-                },
-                {
-                  "value": 56,
-                  "label": "Navigation"
-                },
-                {
-                  "value": 18,
-                  "label": "Nudge under"
-                },
-                {
-                  "value": 19,
-                  "label": "Nudge under speed"
-                },
-                {
-                  "value": 33,
-                  "label": "Onroad brightness"
-                },
-                {
-                  "value": 5,
-                  "label": "Personality"
-                },
-                {
-                  "value": 8,
-                  "label": "Queue gap"
-                },
-                {
-                  "value": 55,
-                  "label": "Quiet mode"
-                },
-                {
-                  "value": 2,
-                  "label": "Rainbow mode"
-                },
-                {
-                  "value": 25,
-                  "label": "Re-engage delay"
-                },
-                {
-                  "value": 20,
-                  "label": "Road edge block"
-                },
-                {
-                  "value": 43,
-                  "label": "Road name"
-                },
-                {
-                  "value": 37,
-                  "label": "Saver duration"
-                },
-                {
-                  "value": 36,
-                  "label": "Screen saver"
-                },
-                {
-                  "value": 1,
-                  "label": "Set Speed Assist"
-                },
-                {
-                  "value": 14,
-                  "label": "Short press step"
-                },
-                {
-                  "value": 27,
-                  "label": "Smooth big model"
-                },
-                {
-                  "value": 10,
-                  "label": "Speed limit"
-                },
-                {
-                  "value": 44,
-                  "label": "Standstill timer"
-                },
-                {
-                  "value": 31,
-                  "label": "Steer delay"
-                },
-                {
-                  "value": 39,
-                  "label": "Steering arc"
-                },
-                {
-                  "value": 7,
-                  "label": "Stop position"
-                },
-                {
-                  "value": 6,
-                  "label": "Stop signs"
-                },
-                {
-                  "value": 48,
-                  "label": "True speed"
-                },
-                {
-                  "value": 42,
-                  "label": "Turn signals"
-                },
-                {
-                  "value": 57,
-                  "label": "UI debug"
-                }
-              ],
-              "enablement": [
-                {
-                  "type": "capability",
-                  "field": "has_longitudinal_control",
-                  "equals": true
-                },
-                {
-                  "type": "param",
-                  "key": "WheelMenu",
-                  "equals": true
-                }
-              ]
-            },
-            {
-              "key": "WheelMenuFavorite2",
-              "widget": "option",
-              "title": "Wheel Menu Favorite 2",
-              "description": "Row 2 of the steering wheel menu.",
-              "options": [
-                {
-                  "value": 4,
-                  "label": "Drop a bookmark"
-                },
-                {
-                  "value": 45,
-                  "label": "Accel bar"
-                },
-                {
-                  "value": 53,
-                  "label": "Always-on DM"
-                },
-                {
-                  "value": 17,
-                  "label": "Auto lane change"
-                },
-                {
-                  "value": 38,
-                  "label": "Blind spot"
-                },
-                {
-                  "value": 22,
-                  "label": "Blind spot delay"
-                },
-                {
-                  "value": 24,
-                  "label": "Blinker pause under"
-                },
-                {
-                  "value": 23,
-                  "label": "Blinker pauses steer"
-                },
-                {
-                  "value": 34,
-                  "label": "Brightness delay"
-                },
-                {
-                  "value": 32,
-                  "label": "Camera offset"
-                },
-                {
-                  "value": 46,
-                  "label": "Chevron metrics"
-                },
-                {
-                  "value": 41,
-                  "label": "Confidence ball"
-                },
-                {
-                  "value": 9,
-                  "label": "Curve speed"
-                },
-                {
-                  "value": 47,
-                  "label": "Developer UI"
-                },
-                {
-                  "value": 16,
-                  "label": "Gas disengages"
-                },
-                {
-                  "value": 50,
-                  "label": "Green light alert"
-                },
-                {
-                  "value": 49,
-                  "label": "Hide speed"
-                },
-                {
-                  "value": 35,
-                  "label": "Interactivity"
-                },
-                {
-                  "value": 26,
-                  "label": "Lane center assist"
-                },
-                {
-                  "value": 40,
-                  "label": "Lane center gauge"
-                },
-                {
-                  "value": 21,
-                  "label": "Lane change smooth"
-                },
-                {
-                  "value": 52,
-                  "label": "Lane departure warn"
-                },
-                {
-                  "value": 28,
-                  "label": "Lane turn desires"
-                },
-                {
-                  "value": 29,
-                  "label": "Lane turn speed"
-                },
-                {
-                  "value": 51,
-                  "label": "Lead depart alert"
-                },
-                {
-                  "value": 13,
-                  "label": "Limit offset"
-                },
-                {
-                  "value": 12,
-                  "label": "Limit offset type"
-                },
-                {
-                  "value": 11,
-                  "label": "Limit source"
-                },
-                {
-                  "value": 30,
-                  "label": "Live steer delay"
-                },
-                {
-                  "value": 15,
-                  "label": "Long press step"
-                },
-                {
-                  "value": 54,
-                  "label": "Metric"
-                },
-                {
-                  "value": 3,
-                  "label": "Model on home"
-                },
-                {
-                  "value": 56,
-                  "label": "Navigation"
-                },
-                {
-                  "value": 18,
-                  "label": "Nudge under"
-                },
-                {
-                  "value": 19,
-                  "label": "Nudge under speed"
-                },
-                {
-                  "value": 33,
-                  "label": "Onroad brightness"
-                },
-                {
-                  "value": 5,
-                  "label": "Personality"
-                },
-                {
-                  "value": 8,
-                  "label": "Queue gap"
-                },
-                {
-                  "value": 55,
-                  "label": "Quiet mode"
-                },
-                {
-                  "value": 2,
-                  "label": "Rainbow mode"
-                },
-                {
-                  "value": 25,
-                  "label": "Re-engage delay"
-                },
-                {
-                  "value": 20,
-                  "label": "Road edge block"
-                },
-                {
-                  "value": 43,
-                  "label": "Road name"
-                },
-                {
-                  "value": 37,
-                  "label": "Saver duration"
-                },
-                {
-                  "value": 36,
-                  "label": "Screen saver"
-                },
-                {
-                  "value": 1,
-                  "label": "Set Speed Assist"
-                },
-                {
-                  "value": 14,
-                  "label": "Short press step"
-                },
-                {
-                  "value": 27,
-                  "label": "Smooth big model"
-                },
-                {
-                  "value": 10,
-                  "label": "Speed limit"
-                },
-                {
-                  "value": 44,
-                  "label": "Standstill timer"
-                },
-                {
-                  "value": 31,
-                  "label": "Steer delay"
-                },
-                {
-                  "value": 39,
-                  "label": "Steering arc"
-                },
-                {
-                  "value": 7,
-                  "label": "Stop position"
-                },
-                {
-                  "value": 6,
-                  "label": "Stop signs"
-                },
-                {
-                  "value": 48,
-                  "label": "True speed"
-                },
-                {
-                  "value": 42,
-                  "label": "Turn signals"
-                },
-                {
-                  "value": 57,
-                  "label": "UI debug"
-                }
-              ],
-              "enablement": [
-                {
-                  "type": "capability",
-                  "field": "has_longitudinal_control",
-                  "equals": true
-                },
-                {
-                  "type": "param",
-                  "key": "WheelMenu",
-                  "equals": true
-                }
-              ]
-            },
-            {
-              "key": "WheelMenuFavorite3",
-              "widget": "option",
-              "title": "Wheel Menu Favorite 3",
-              "description": "Row 3 of the steering wheel menu.",
-              "options": [
-                {
-                  "value": 4,
-                  "label": "Drop a bookmark"
-                },
-                {
-                  "value": 45,
-                  "label": "Accel bar"
-                },
-                {
-                  "value": 53,
-                  "label": "Always-on DM"
-                },
-                {
-                  "value": 17,
-                  "label": "Auto lane change"
-                },
-                {
-                  "value": 38,
-                  "label": "Blind spot"
-                },
-                {
-                  "value": 22,
-                  "label": "Blind spot delay"
-                },
-                {
-                  "value": 24,
-                  "label": "Blinker pause under"
-                },
-                {
-                  "value": 23,
-                  "label": "Blinker pauses steer"
-                },
-                {
-                  "value": 34,
-                  "label": "Brightness delay"
-                },
-                {
-                  "value": 32,
-                  "label": "Camera offset"
-                },
-                {
-                  "value": 46,
-                  "label": "Chevron metrics"
-                },
-                {
-                  "value": 41,
-                  "label": "Confidence ball"
-                },
-                {
-                  "value": 9,
-                  "label": "Curve speed"
-                },
-                {
-                  "value": 47,
-                  "label": "Developer UI"
-                },
-                {
-                  "value": 16,
-                  "label": "Gas disengages"
-                },
-                {
-                  "value": 50,
-                  "label": "Green light alert"
-                },
-                {
-                  "value": 49,
-                  "label": "Hide speed"
-                },
-                {
-                  "value": 35,
-                  "label": "Interactivity"
-                },
-                {
-                  "value": 26,
-                  "label": "Lane center assist"
-                },
-                {
-                  "value": 40,
-                  "label": "Lane center gauge"
-                },
-                {
-                  "value": 21,
-                  "label": "Lane change smooth"
-                },
-                {
-                  "value": 52,
-                  "label": "Lane departure warn"
-                },
-                {
-                  "value": 28,
-                  "label": "Lane turn desires"
-                },
-                {
-                  "value": 29,
-                  "label": "Lane turn speed"
-                },
-                {
-                  "value": 51,
-                  "label": "Lead depart alert"
-                },
-                {
-                  "value": 13,
-                  "label": "Limit offset"
-                },
-                {
-                  "value": 12,
-                  "label": "Limit offset type"
-                },
-                {
-                  "value": 11,
-                  "label": "Limit source"
-                },
-                {
-                  "value": 30,
-                  "label": "Live steer delay"
-                },
-                {
-                  "value": 15,
-                  "label": "Long press step"
-                },
-                {
-                  "value": 54,
-                  "label": "Metric"
-                },
-                {
-                  "value": 3,
-                  "label": "Model on home"
-                },
-                {
-                  "value": 56,
-                  "label": "Navigation"
-                },
-                {
-                  "value": 18,
-                  "label": "Nudge under"
-                },
-                {
-                  "value": 19,
-                  "label": "Nudge under speed"
-                },
-                {
-                  "value": 33,
-                  "label": "Onroad brightness"
-                },
-                {
-                  "value": 5,
-                  "label": "Personality"
-                },
-                {
-                  "value": 8,
-                  "label": "Queue gap"
-                },
-                {
-                  "value": 55,
-                  "label": "Quiet mode"
-                },
-                {
-                  "value": 2,
-                  "label": "Rainbow mode"
-                },
-                {
-                  "value": 25,
-                  "label": "Re-engage delay"
-                },
-                {
-                  "value": 20,
-                  "label": "Road edge block"
-                },
-                {
-                  "value": 43,
-                  "label": "Road name"
-                },
-                {
-                  "value": 37,
-                  "label": "Saver duration"
-                },
-                {
-                  "value": 36,
-                  "label": "Screen saver"
-                },
-                {
-                  "value": 1,
-                  "label": "Set Speed Assist"
-                },
-                {
-                  "value": 14,
-                  "label": "Short press step"
-                },
-                {
-                  "value": 27,
-                  "label": "Smooth big model"
-                },
-                {
-                  "value": 10,
-                  "label": "Speed limit"
-                },
-                {
-                  "value": 44,
-                  "label": "Standstill timer"
-                },
-                {
-                  "value": 31,
-                  "label": "Steer delay"
-                },
-                {
-                  "value": 39,
-                  "label": "Steering arc"
-                },
-                {
-                  "value": 7,
-                  "label": "Stop position"
-                },
-                {
-                  "value": 6,
-                  "label": "Stop signs"
-                },
-                {
-                  "value": 48,
-                  "label": "True speed"
-                },
-                {
-                  "value": 42,
-                  "label": "Turn signals"
-                },
-                {
-                  "value": 57,
-                  "label": "UI debug"
-                }
-              ],
-              "enablement": [
-                {
-                  "type": "capability",
-                  "field": "has_longitudinal_control",
-                  "equals": true
-                },
-                {
-                  "type": "param",
-                  "key": "WheelMenu",
-                  "equals": true
-                }
-              ]
-            },
-            {
-              "key": "WheelMenuFavorite4",
-              "widget": "option",
-              "title": "Wheel Menu Favorite 4",
-              "description": "Row 4 of the steering wheel menu.",
-              "options": [
-                {
-                  "value": 4,
-                  "label": "Drop a bookmark"
-                },
-                {
-                  "value": 45,
-                  "label": "Accel bar"
-                },
-                {
-                  "value": 53,
-                  "label": "Always-on DM"
-                },
-                {
-                  "value": 17,
-                  "label": "Auto lane change"
-                },
-                {
-                  "value": 38,
-                  "label": "Blind spot"
-                },
-                {
-                  "value": 22,
-                  "label": "Blind spot delay"
-                },
-                {
-                  "value": 24,
-                  "label": "Blinker pause under"
-                },
-                {
-                  "value": 23,
-                  "label": "Blinker pauses steer"
-                },
-                {
-                  "value": 34,
-                  "label": "Brightness delay"
-                },
-                {
-                  "value": 32,
-                  "label": "Camera offset"
-                },
-                {
-                  "value": 46,
-                  "label": "Chevron metrics"
-                },
-                {
-                  "value": 41,
-                  "label": "Confidence ball"
-                },
-                {
-                  "value": 9,
-                  "label": "Curve speed"
-                },
-                {
-                  "value": 47,
-                  "label": "Developer UI"
-                },
-                {
-                  "value": 16,
-                  "label": "Gas disengages"
-                },
-                {
-                  "value": 50,
-                  "label": "Green light alert"
-                },
-                {
-                  "value": 49,
-                  "label": "Hide speed"
-                },
-                {
-                  "value": 35,
-                  "label": "Interactivity"
-                },
-                {
-                  "value": 26,
-                  "label": "Lane center assist"
-                },
-                {
-                  "value": 40,
-                  "label": "Lane center gauge"
-                },
-                {
-                  "value": 21,
-                  "label": "Lane change smooth"
-                },
-                {
-                  "value": 52,
-                  "label": "Lane departure warn"
-                },
-                {
-                  "value": 28,
-                  "label": "Lane turn desires"
-                },
-                {
-                  "value": 29,
-                  "label": "Lane turn speed"
-                },
-                {
-                  "value": 51,
-                  "label": "Lead depart alert"
-                },
-                {
-                  "value": 13,
-                  "label": "Limit offset"
-                },
-                {
-                  "value": 12,
-                  "label": "Limit offset type"
-                },
-                {
-                  "value": 11,
-                  "label": "Limit source"
-                },
-                {
-                  "value": 30,
-                  "label": "Live steer delay"
-                },
-                {
-                  "value": 15,
-                  "label": "Long press step"
-                },
-                {
-                  "value": 54,
-                  "label": "Metric"
-                },
-                {
-                  "value": 3,
-                  "label": "Model on home"
-                },
-                {
-                  "value": 56,
-                  "label": "Navigation"
-                },
-                {
-                  "value": 18,
-                  "label": "Nudge under"
-                },
-                {
-                  "value": 19,
-                  "label": "Nudge under speed"
-                },
-                {
-                  "value": 33,
-                  "label": "Onroad brightness"
-                },
-                {
-                  "value": 5,
-                  "label": "Personality"
-                },
-                {
-                  "value": 8,
-                  "label": "Queue gap"
-                },
-                {
-                  "value": 55,
-                  "label": "Quiet mode"
-                },
-                {
-                  "value": 2,
-                  "label": "Rainbow mode"
-                },
-                {
-                  "value": 25,
-                  "label": "Re-engage delay"
-                },
-                {
-                  "value": 20,
-                  "label": "Road edge block"
-                },
-                {
-                  "value": 43,
-                  "label": "Road name"
-                },
-                {
-                  "value": 37,
-                  "label": "Saver duration"
-                },
-                {
-                  "value": 36,
-                  "label": "Screen saver"
-                },
-                {
-                  "value": 1,
-                  "label": "Set Speed Assist"
-                },
-                {
-                  "value": 14,
-                  "label": "Short press step"
-                },
-                {
-                  "value": 27,
-                  "label": "Smooth big model"
-                },
-                {
-                  "value": 10,
-                  "label": "Speed limit"
-                },
-                {
-                  "value": 44,
-                  "label": "Standstill timer"
-                },
-                {
-                  "value": 31,
-                  "label": "Steer delay"
-                },
-                {
-                  "value": 39,
-                  "label": "Steering arc"
-                },
-                {
-                  "value": 7,
-                  "label": "Stop position"
-                },
-                {
-                  "value": 6,
-                  "label": "Stop signs"
-                },
-                {
-                  "value": 48,
-                  "label": "True speed"
-                },
-                {
-                  "value": 42,
-                  "label": "Turn signals"
-                },
-                {
-                  "value": 57,
-                  "label": "UI debug"
-                }
-              ],
-              "enablement": [
-                {
-                  "type": "capability",
-                  "field": "has_longitudinal_control",
-                  "equals": true
-                },
-                {
-                  "type": "param",
-                  "key": "WheelMenu",
-                  "equals": true
+              "id": "wheel_menu_favorites",
+              "label": "Wheel Menu Favorites",
+              "trigger_key": "WheelMenu",
+              "trigger_condition": {
+                "type": "param",
+                "key": "WheelMenu",
+                "equals": true
+              },
+              "items": [
+                {
+                  "key": "WheelMenuFavorite1",
+                  "widget": "option",
+                  "title": "Favorite 1 (top row)",
+                  "description": "The top row of the steering wheel menu. Only settings that can be changed while driving are offered. A favorite with a range or options opens when picked; up and down change it and the distance button saves it.",
+                  "options": [
+                    {
+                      "value": 4,
+                      "label": "Drop a bookmark"
+                    },
+                    {
+                      "value": 45,
+                      "label": "Accel bar"
+                    },
+                    {
+                      "value": 53,
+                      "label": "Always-on DM"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Auto lane change"
+                    },
+                    {
+                      "value": 38,
+                      "label": "Blind spot"
+                    },
+                    {
+                      "value": 22,
+                      "label": "Blind spot delay"
+                    },
+                    {
+                      "value": 24,
+                      "label": "Blinker pause under"
+                    },
+                    {
+                      "value": 23,
+                      "label": "Blinker pauses steer"
+                    },
+                    {
+                      "value": 34,
+                      "label": "Brightness delay"
+                    },
+                    {
+                      "value": 32,
+                      "label": "Camera offset"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Confidence ball"
+                    },
+                    {
+                      "value": 9,
+                      "label": "Curve speed"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Developer UI"
+                    },
+                    {
+                      "value": 16,
+                      "label": "Gas disengages"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Green light alert"
+                    },
+                    {
+                      "value": 49,
+                      "label": "Hide speed"
+                    },
+                    {
+                      "value": 35,
+                      "label": "Interactivity"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lane center assist"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Lane center gauge"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lane turn speed"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Lead depart alert"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Limit source"
+                    },
+                    {
+                      "value": 30,
+                      "label": "Live steer delay"
+                    },
+                    {
+                      "value": 15,
+                      "label": "Long press step"
+                    },
+                    {
+                      "value": 54,
+                      "label": "Metric"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Model on home"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": 18,
+                      "label": "Nudge under"
+                    },
+                    {
+                      "value": 19,
+                      "label": "Nudge under speed"
+                    },
+                    {
+                      "value": 33,
+                      "label": "Onroad brightness"
+                    },
+                    {
+                      "value": 5,
+                      "label": "Personality"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Queue gap"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Quiet mode"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Rainbow mode"
+                    },
+                    {
+                      "value": 25,
+                      "label": "Re-engage delay"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Road edge block"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Road name"
+                    },
+                    {
+                      "value": 37,
+                      "label": "Saver duration"
+                    },
+                    {
+                      "value": 36,
+                      "label": "Screen saver"
+                    },
+                    {
+                      "value": 1,
+                      "label": "Set Speed Assist"
+                    },
+                    {
+                      "value": 14,
+                      "label": "Short press step"
+                    },
+                    {
+                      "value": 27,
+                      "label": "Smooth big model"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit"
+                    },
+                    {
+                      "value": 44,
+                      "label": "Standstill timer"
+                    },
+                    {
+                      "value": 31,
+                      "label": "Steer delay"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Steering arc"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop position"
+                    },
+                    {
+                      "value": 6,
+                      "label": "Stop signs"
+                    },
+                    {
+                      "value": 48,
+                      "label": "True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Turn signals"
+                    },
+                    {
+                      "value": 57,
+                      "label": "UI debug"
+                    }
+                  ],
+                  "enablement": [
+                    {
+                      "type": "capability",
+                      "field": "has_longitudinal_control",
+                      "equals": true
+                    },
+                    {
+                      "type": "param",
+                      "key": "WheelMenu",
+                      "equals": true
+                    }
+                  ]
+                },
+                {
+                  "key": "WheelMenuFavorite2",
+                  "widget": "option",
+                  "title": "Favorite 2",
+                  "description": "Row 2 of the steering wheel menu.",
+                  "options": [
+                    {
+                      "value": 4,
+                      "label": "Drop a bookmark"
+                    },
+                    {
+                      "value": 45,
+                      "label": "Accel bar"
+                    },
+                    {
+                      "value": 53,
+                      "label": "Always-on DM"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Auto lane change"
+                    },
+                    {
+                      "value": 38,
+                      "label": "Blind spot"
+                    },
+                    {
+                      "value": 22,
+                      "label": "Blind spot delay"
+                    },
+                    {
+                      "value": 24,
+                      "label": "Blinker pause under"
+                    },
+                    {
+                      "value": 23,
+                      "label": "Blinker pauses steer"
+                    },
+                    {
+                      "value": 34,
+                      "label": "Brightness delay"
+                    },
+                    {
+                      "value": 32,
+                      "label": "Camera offset"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Confidence ball"
+                    },
+                    {
+                      "value": 9,
+                      "label": "Curve speed"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Developer UI"
+                    },
+                    {
+                      "value": 16,
+                      "label": "Gas disengages"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Green light alert"
+                    },
+                    {
+                      "value": 49,
+                      "label": "Hide speed"
+                    },
+                    {
+                      "value": 35,
+                      "label": "Interactivity"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lane center assist"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Lane center gauge"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lane turn speed"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Lead depart alert"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Limit source"
+                    },
+                    {
+                      "value": 30,
+                      "label": "Live steer delay"
+                    },
+                    {
+                      "value": 15,
+                      "label": "Long press step"
+                    },
+                    {
+                      "value": 54,
+                      "label": "Metric"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Model on home"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": 18,
+                      "label": "Nudge under"
+                    },
+                    {
+                      "value": 19,
+                      "label": "Nudge under speed"
+                    },
+                    {
+                      "value": 33,
+                      "label": "Onroad brightness"
+                    },
+                    {
+                      "value": 5,
+                      "label": "Personality"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Queue gap"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Quiet mode"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Rainbow mode"
+                    },
+                    {
+                      "value": 25,
+                      "label": "Re-engage delay"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Road edge block"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Road name"
+                    },
+                    {
+                      "value": 37,
+                      "label": "Saver duration"
+                    },
+                    {
+                      "value": 36,
+                      "label": "Screen saver"
+                    },
+                    {
+                      "value": 1,
+                      "label": "Set Speed Assist"
+                    },
+                    {
+                      "value": 14,
+                      "label": "Short press step"
+                    },
+                    {
+                      "value": 27,
+                      "label": "Smooth big model"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit"
+                    },
+                    {
+                      "value": 44,
+                      "label": "Standstill timer"
+                    },
+                    {
+                      "value": 31,
+                      "label": "Steer delay"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Steering arc"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop position"
+                    },
+                    {
+                      "value": 6,
+                      "label": "Stop signs"
+                    },
+                    {
+                      "value": 48,
+                      "label": "True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Turn signals"
+                    },
+                    {
+                      "value": 57,
+                      "label": "UI debug"
+                    }
+                  ],
+                  "enablement": [
+                    {
+                      "type": "capability",
+                      "field": "has_longitudinal_control",
+                      "equals": true
+                    },
+                    {
+                      "type": "param",
+                      "key": "WheelMenu",
+                      "equals": true
+                    }
+                  ]
+                },
+                {
+                  "key": "WheelMenuFavorite3",
+                  "widget": "option",
+                  "title": "Favorite 3",
+                  "description": "Row 3 of the steering wheel menu.",
+                  "options": [
+                    {
+                      "value": 4,
+                      "label": "Drop a bookmark"
+                    },
+                    {
+                      "value": 45,
+                      "label": "Accel bar"
+                    },
+                    {
+                      "value": 53,
+                      "label": "Always-on DM"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Auto lane change"
+                    },
+                    {
+                      "value": 38,
+                      "label": "Blind spot"
+                    },
+                    {
+                      "value": 22,
+                      "label": "Blind spot delay"
+                    },
+                    {
+                      "value": 24,
+                      "label": "Blinker pause under"
+                    },
+                    {
+                      "value": 23,
+                      "label": "Blinker pauses steer"
+                    },
+                    {
+                      "value": 34,
+                      "label": "Brightness delay"
+                    },
+                    {
+                      "value": 32,
+                      "label": "Camera offset"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Confidence ball"
+                    },
+                    {
+                      "value": 9,
+                      "label": "Curve speed"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Developer UI"
+                    },
+                    {
+                      "value": 16,
+                      "label": "Gas disengages"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Green light alert"
+                    },
+                    {
+                      "value": 49,
+                      "label": "Hide speed"
+                    },
+                    {
+                      "value": 35,
+                      "label": "Interactivity"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lane center assist"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Lane center gauge"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lane turn speed"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Lead depart alert"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Limit source"
+                    },
+                    {
+                      "value": 30,
+                      "label": "Live steer delay"
+                    },
+                    {
+                      "value": 15,
+                      "label": "Long press step"
+                    },
+                    {
+                      "value": 54,
+                      "label": "Metric"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Model on home"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": 18,
+                      "label": "Nudge under"
+                    },
+                    {
+                      "value": 19,
+                      "label": "Nudge under speed"
+                    },
+                    {
+                      "value": 33,
+                      "label": "Onroad brightness"
+                    },
+                    {
+                      "value": 5,
+                      "label": "Personality"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Queue gap"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Quiet mode"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Rainbow mode"
+                    },
+                    {
+                      "value": 25,
+                      "label": "Re-engage delay"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Road edge block"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Road name"
+                    },
+                    {
+                      "value": 37,
+                      "label": "Saver duration"
+                    },
+                    {
+                      "value": 36,
+                      "label": "Screen saver"
+                    },
+                    {
+                      "value": 1,
+                      "label": "Set Speed Assist"
+                    },
+                    {
+                      "value": 14,
+                      "label": "Short press step"
+                    },
+                    {
+                      "value": 27,
+                      "label": "Smooth big model"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit"
+                    },
+                    {
+                      "value": 44,
+                      "label": "Standstill timer"
+                    },
+                    {
+                      "value": 31,
+                      "label": "Steer delay"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Steering arc"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop position"
+                    },
+                    {
+                      "value": 6,
+                      "label": "Stop signs"
+                    },
+                    {
+                      "value": 48,
+                      "label": "True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Turn signals"
+                    },
+                    {
+                      "value": 57,
+                      "label": "UI debug"
+                    }
+                  ],
+                  "enablement": [
+                    {
+                      "type": "capability",
+                      "field": "has_longitudinal_control",
+                      "equals": true
+                    },
+                    {
+                      "type": "param",
+                      "key": "WheelMenu",
+                      "equals": true
+                    }
+                  ]
+                },
+                {
+                  "key": "WheelMenuFavorite4",
+                  "widget": "option",
+                  "title": "Favorite 4 (bottom row)",
+                  "description": "Row 4 of the steering wheel menu.",
+                  "options": [
+                    {
+                      "value": 4,
+                      "label": "Drop a bookmark"
+                    },
+                    {
+                      "value": 45,
+                      "label": "Accel bar"
+                    },
+                    {
+                      "value": 53,
+                      "label": "Always-on DM"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Auto lane change"
+                    },
+                    {
+                      "value": 38,
+                      "label": "Blind spot"
+                    },
+                    {
+                      "value": 22,
+                      "label": "Blind spot delay"
+                    },
+                    {
+                      "value": 24,
+                      "label": "Blinker pause under"
+                    },
+                    {
+                      "value": 23,
+                      "label": "Blinker pauses steer"
+                    },
+                    {
+                      "value": 34,
+                      "label": "Brightness delay"
+                    },
+                    {
+                      "value": 32,
+                      "label": "Camera offset"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Confidence ball"
+                    },
+                    {
+                      "value": 9,
+                      "label": "Curve speed"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Developer UI"
+                    },
+                    {
+                      "value": 16,
+                      "label": "Gas disengages"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Green light alert"
+                    },
+                    {
+                      "value": 49,
+                      "label": "Hide speed"
+                    },
+                    {
+                      "value": 35,
+                      "label": "Interactivity"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lane center assist"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Lane center gauge"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lane turn speed"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Lead depart alert"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Limit source"
+                    },
+                    {
+                      "value": 30,
+                      "label": "Live steer delay"
+                    },
+                    {
+                      "value": 15,
+                      "label": "Long press step"
+                    },
+                    {
+                      "value": 54,
+                      "label": "Metric"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Model on home"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": 18,
+                      "label": "Nudge under"
+                    },
+                    {
+                      "value": 19,
+                      "label": "Nudge under speed"
+                    },
+                    {
+                      "value": 33,
+                      "label": "Onroad brightness"
+                    },
+                    {
+                      "value": 5,
+                      "label": "Personality"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Queue gap"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Quiet mode"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Rainbow mode"
+                    },
+                    {
+                      "value": 25,
+                      "label": "Re-engage delay"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Road edge block"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Road name"
+                    },
+                    {
+                      "value": 37,
+                      "label": "Saver duration"
+                    },
+                    {
+                      "value": 36,
+                      "label": "Screen saver"
+                    },
+                    {
+                      "value": 1,
+                      "label": "Set Speed Assist"
+                    },
+                    {
+                      "value": 14,
+                      "label": "Short press step"
+                    },
+                    {
+                      "value": 27,
+                      "label": "Smooth big model"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit"
+                    },
+                    {
+                      "value": 44,
+                      "label": "Standstill timer"
+                    },
+                    {
+                      "value": 31,
+                      "label": "Steer delay"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Steering arc"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop position"
+                    },
+                    {
+                      "value": 6,
+                      "label": "Stop signs"
+                    },
+                    {
+                      "value": 48,
+                      "label": "True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Turn signals"
+                    },
+                    {
+                      "value": 57,
+                      "label": "UI debug"
+                    }
+                  ],
+                  "enablement": [
+                    {
+                      "type": "capability",
+                      "field": "has_longitudinal_control",
+                      "equals": true
+                    },
+                    {
+                      "type": "param",
+                      "key": "WheelMenu",
+                      "equals": true
+                    }
+                  ]
                 }
               ]
             }
