@@ -32,6 +32,14 @@ sections:
     widget: toggle
     title: Use Metric System
     description: Display speed in km/h instead of mph.
+  - key: WheelMenu
+    widget: toggle
+    title: Steering Wheel Menu
+    description: Hold the distance button for a menu over the camera view. Up and down move through it, the distance button
+      picks. Set Speed Assist (which the hold switched), rainbow mode, the model on the home screen and a bookmark. It
+      closes after 4 seconds without a press.
+    enablement:
+    - $ref: '#/macros/longitudinal'
 - id: recording
   title: Recording
   description: Camera and audio recording during drives

@@ -1,0 +1,132 @@
+"""
+Copyright (c) 2026-, Zeph Leggett.
+
+This file is part of zoompilot and is licensed under the MIT License.
+See the LICENSE.md file in the root directory for more details.
+
+The wheel menu over the camera view (sunnypilot/selfdrive/car/wheel_menu.py runs it from the buttons). A
+semi-transparent panel, so the road stays in sight through it, and after a pick a short note of what changed.
+Drawn on both the comma 3X and the comma four, sized from the view it's given.
+
+It only reads: card has already decided what each press did. The one thing it does is send a picked bookmark,
+since the UI owns that message. Anything it can't read draws nothing, and a fault turns it off for this run:
+the onroad view must keep drawing.
+"""
+from collections.abc import Callable
+
+import raylib_nb as rl
+
+from openpilot.common.swaglog import cloudlog
+from openpilot.selfdrive.ui.ui_state import ui_state
+from openpilot.sunnypilot.selfdrive.car.wheel_menu import BOOKMARK, ITEMS, PICKED_SHOW_FRAMES
+from openpilot.system.ui.lib.application import gui_app, FontWeight
+from openpilot.system.ui.lib.text_measure import measure_text_cached
+from openpilot.system.ui.widgets import Widget
+
+PANEL = rl.Color(0, 0, 0, 110)        # the road shows through
+HIGHLIGHT = rl.Color(255, 255, 255, 70)
+TEXT = rl.Color(255, 255, 255, 230)
+DIM = rl.Color(255, 255, 255, 150)
+STATE_ON = rl.Color(0x5E, 0xD6, 0x8A, 230)
+STATES_EVERY = 15                     # frames between reads of the items' on/off states
+
+
+def read_wheel_menu():
+  """carStateSP.zoompilot.wheelMenu, or None when there's none to read."""
+  try:
+    return ui_state.sm["carStateSP"].zoompilot.wheelMenu
+  except Exception:
+    return None
+
+
+class WheelMenuOverlay(Widget):
+  def __init__(self, bookmark_callback: Callable[[], None] | None = None):
+    super().__init__()
+    self._bookmark_callback = bookmark_callback
+    self._font = gui_app.font(FontWeight.SEMI_BOLD)
+    self._states: dict[str, bool] = {}
+    self._frame = 0
+    self._last_picked_frames = 0xFFFF
+    self._failed = False
+
+  def set_bookmark_callback(self, callback: Callable[[], None]) -> None:
+    self._bookmark_callback = callback
+
+  def _read_states(self) -> None:
+    for item in ITEMS:
+      if item.param is not None:
+        self._states[item.param] = ui_state.params.get_bool(item.param)
+
+  def _update_state(self) -> None:
+    if self._failed:
+      return
+    try:
+      wm = read_wheel_menu()
+      if wm is None:
+        return
+      self._frame += 1
+      if (wm.open and self._frame % STATES_EVERY == 0) or not self._states:
+        self._read_states()
+      picked_frames = int(wm.pickedFrames)
+      new_pick = wm.picked >= 0 and picked_frames < self._last_picked_frames
+      self._last_picked_frames = picked_frames
+      if new_pick:
+        self._read_states()
+        if wm.picked == BOOKMARK and self._bookmark_callback is not None:
+          self._bookmark_callback()
+    except Exception:
+      self._fail()
+
+  def _fail(self) -> None:
+    cloudlog.exception("wheel menu overlay failed, off for this run")
+    self._failed = True
+
+  def _render(self, rect: rl.Rectangle) -> None:
+    if self._failed:
+      return
+    try:
+      wm = read_wheel_menu()
+      if wm is None:
+        return
+      if wm.open:
+        self._draw_menu(rect, int(wm.index))
+      elif 0 <= wm.picked < len(ITEMS) and wm.pickedFrames < PICKED_SHOW_FRAMES:
+        self._draw_note(rect, int(wm.picked))
+    except Exception:
+      self._fail()
+
+  def _label_state(self, i: int) -> str:
+    item = ITEMS[i]
+    if item.param is None:
+      return ""
+    return "on" if self._states.get(item.param, False) else "off"
+
+  def _draw_menu(self, rect: rl.Rectangle, index: int) -> None:
+    size = max(int(rect.height * 0.05), 18)
+    row_h = size * 1.7
+    pad = size * 0.8
+    width = min(rect.width * 0.5, size * 18)
+    height = pad * 2 + row_h * len(ITEMS)
+    panel = rl.Rectangle(rect.x + (rect.width - width) / 2, rect.y + rect.height * 0.12, width, height)
+    rl.draw_rectangle_rounded(panel, 0.12, 10, PANEL)
+    for i, item in enumerate(ITEMS):
+      row = rl.Rectangle(panel.x + pad * 0.5, panel.y + pad + i * row_h, panel.width - pad, row_h)
+      if i == index:
+        rl.draw_rectangle_rounded(row, 0.3, 8, HIGHLIGHT)
+      text_y = row.y + (row_h - size) / 2
+      rl.draw_text_ex(self._font, item.label, rl.Vector2(row.x + pad * 0.5, text_y), size, 0, TEXT if i == index else DIM)
+      state = self._label_state(i)
+      if state:
+        sz = measure_text_cached(self._font, state, size)
+        color = STATE_ON if state == "on" else DIM
+        rl.draw_text_ex(self._font, state, rl.Vector2(row.x + row.width - pad * 0.5 - sz.x, text_y), size, 0, color)
+
+  def _draw_note(self, rect: rl.Rectangle, picked: int) -> None:
+    item = ITEMS[picked]
+    text = "Bookmark saved" if picked == BOOKMARK else f"{item.label}: {self._label_state(picked)}"
+    size = max(int(rect.height * 0.045), 16)
+    sz = measure_text_cached(self._font, text, size)
+    pad = size * 0.7
+    note = rl.Rectangle(rect.x + (rect.width - sz.x) / 2 - pad, rect.y + rect.height * 0.12, sz.x + 2 * pad, sz.y + pad)
+    rl.draw_rectangle_rounded(note, 0.4, 10, PANEL)
+    rl.draw_text_ex(self._font, text, rl.Vector2(note.x + pad, note.y + pad / 2), size, 0, TEXT)

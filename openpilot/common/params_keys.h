@@ -310,6 +310,7 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"StopSignAssist", {PERSISTENT | BACKUP, BOOL, "0"}},
     {"StopSignDistance", {PERSISTENT | BACKUP, INT, "0"}},  // ft before the line, -3 (3 ft past) to 5
     {"StopSignQueueGap", {PERSISTENT | BACKUP, BOOL, "1"}},  // closer behind the car ahead in a slow queue; applied at a standstill
+    {"WheelMenu", {PERSISTENT | BACKUP, BOOL, "0"}},  // hold the distance button for a menu over the camera view
 
     // Torque lateral control custom params
     {"CustomTorqueParams", {PERSISTENT | BACKUP , BOOL}},
