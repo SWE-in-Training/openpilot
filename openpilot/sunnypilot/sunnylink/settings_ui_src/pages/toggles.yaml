@@ -57,76 +57,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -141,76 +141,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -225,76 +225,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -309,76 +309,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -393,76 +393,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -477,76 +477,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -561,76 +561,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param
@@ -645,76 +645,76 @@ sections:
         label: "None"
       - value: 4
         label: "Drop a bookmark"
-      - value: 17
-        label: "Auto lane change"
       - value: 32
-        label: "Camera offset"
-      - value: 46
-        label: "Chevron metrics"
-      - value: 41
-        label: "Confidence ball"
+        label: "Driving · Camera offset"
       - value: 9
-        label: "Curve speed"
-      - value: 47
-        label: "Developer UI"
-      - value: 50
-        label: "Green light alert"
-      - value: 26
-        label: "Lane center assist"
-      - value: 40
-        label: "Lane center gauge"
-      - value: 21
-        label: "Lane change smooth"
-      - value: 52
-        label: "Lane departure warn"
-      - value: 28
-        label: "Lane turn desires"
-      - value: 29
-        label: "Lane turn speed"
-      - value: 51
-        label: "Lead depart alert"
-      - value: 13
-        label: "Limit offset"
-      - value: 12
-        label: "Limit offset type"
-      - value: 11
-        label: "Limit source"
+        label: "Driving · Curve speed"
       - value: 30
-        label: "Live steer delay"
-      - value: 3
-        label: "Model on home"
-      - value: 56
-        label: "Navigation"
-      - value: 5
-        label: "Personality"
-      - value: 8
-        label: "Queue gap"
-      - value: 55
-        label: "Quiet mode"
-      - value: 2
-        label: "Rainbow mode"
-      - value: 20
-        label: "Road edge block"
-      - value: 43
-        label: "Road name"
+        label: "Driving · Live steer delay"
       - value: 1
-        label: "Set Speed Assist"
+        label: "Driving · Set Speed Assist"
       - value: 27
-        label: "Smooth big model"
-      - value: 10
-        label: "Speed limit"
+        label: "Driving · Smooth big model"
       - value: 31
-        label: "Steer delay"
-      - value: 39
-        label: "Steering arc"
-      - value: 7
-        label: "Stop position"
+        label: "Driving · Steer delay"
       - value: 6
-        label: "Stop signs"
+        label: "Stop signs · Assist"
+      - value: 8
+        label: "Stop signs · Queue gap"
+      - value: 7
+        label: "Stop signs · Stop position"
+      - value: 13
+        label: "Speed limit · Limit offset"
+      - value: 12
+        label: "Speed limit · Limit offset type"
+      - value: 11
+        label: "Speed limit · Limit source"
+      - value: 10
+        label: "Speed limit · Mode"
+      - value: 17
+        label: "Lanes · Auto lane change"
+      - value: 26
+        label: "Lanes · Lane center assist"
+      - value: 21
+        label: "Lanes · Lane change smooth"
+      - value: 52
+        label: "Lanes · Lane departure warn"
+      - value: 28
+        label: "Lanes · Lane turn desires"
+      - value: 29
+        label: "Lanes · Lane turn speed"
+      - value: 20
+        label: "Lanes · Road edge block"
+      - value: 50
+        label: "Alerts · Green light alert"
+      - value: 51
+        label: "Alerts · Lead depart alert"
+      - value: 56
+        label: "Alerts · Navigation"
+      - value: 55
+        label: "Alerts · Quiet mode"
+      - value: 46
+        label: "Screen · Chevron metrics"
+      - value: 41
+        label: "Screen · Confidence ball"
+      - value: 47
+        label: "Screen · Developer UI"
+      - value: 40
+        label: "Screen · Lane center gauge"
+      - value: 3
+        label: "Screen · Model on home"
+      - value: 2
+        label: "Screen · Rainbow mode"
+      - value: 43
+        label: "Screen · Road name"
+      - value: 39
+        label: "Screen · Steering arc"
       - value: 48
-        label: "True speed"
+        label: "Screen · True speed"
+      - value: 42
+        label: "Screen · Turn signals"
       - value: 57
-        label: "UI debug"
+        label: "Screen · UI debug"
       enablement:
       - $ref: '#/macros/longitudinal'
       - type: param

@@ -45,10 +45,41 @@ _ALL_IDS: dict[int, str] = {
   52: "IsLdwEnabled", 53: "AlwaysOnDM", 54: "IsMetric", 55: "QuietMode", 56: "NavigationEnabled", 57: "ShowDebugInfo",
 }
 # Taken off the pickers after a first look from the wheel (2026-12-30): display, blind spot, blinker, nudge and
-# button-step settings no one changes while driving. Their ids stay retired, never reused; a slot set to one takes
-# its default.
-RETIRED = (14, 15, 16, 18, 19, 22, 23, 24, 25, 33, 34, 35, 36, 37, 38, 42, 44, 45, 49, 53, 54)
+# button-step settings no one changes while driving, and personality (the distance button's own job). Their ids
+# stay retired, never reused; a slot set to one takes its default.
+RETIRED = (5, 14, 15, 16, 18, 19, 22, 23, 24, 25, 33, 34, 35, 36, 37, 38, 44, 45, 49, 53, 54)
 IDS: dict[int, str] = {i: key for i, key in _ALL_IDS.items() if i not in RETIRED}
+
+# sunnylink's pickers list the favorites by group, "Group · name" (the menu itself shows just the name)
+GROUP_ORDER = ("Driving", "Stop signs", "Speed limit", "Lanes", "Alerts", "Screen")
+GROUPS: dict[str, str] = {
+  "ExperimentalModeSetSpeed": "Driving", "CurveSpeedProfile": "Driving", "BigModelSmoothing": "Driving",
+  "LagdToggle": "Driving", "LagdToggleDelay": "Driving", "CameraOffset": "Driving",
+  "StopSignAssist": "Stop signs", "StopSignDistance": "Stop signs", "StopSignQueueGap": "Stop signs",
+  "SpeedLimitMode": "Speed limit", "SpeedLimitPolicy": "Speed limit", "SpeedLimitValueOffset": "Speed limit",
+  "SpeedLimitOffsetType": "Speed limit",
+  "AutoLaneChangeTimer": "Lanes", "RoadEdgeLaneChangeEnabled": "Lanes", "LaneChangeSmoothing": "Lanes", "Blendful": "Lanes",
+  "LaneTurnDesire": "Lanes", "LaneTurnValue": "Lanes", "IsLdwEnabled": "Lanes",
+  "GreenLightAlert": "Alerts", "LeadDepartAlert": "Alerts", "QuietMode": "Alerts", "NavigationEnabled": "Alerts",
+  "RainbowMode": "Screen", "HomeShowActiveModel": "Screen", "ChevronInfo": "Screen", "ConfidenceBall": "Screen",
+  "DevUIInfo": "Screen", "LaneCenterUI": "Screen", "RoadNameToggle": "Screen", "TorqueBar": "Screen", "TrueVEgoUI": "Screen",
+  "ShowDebugInfo": "Screen", "ShowTurnSignals": "Screen",
+}
+PICKER_NAMES = {"StopSignAssist": "Assist", "SpeedLimitMode": "Mode"}  # where the name would repeat its group
+
+
+def picker_label(entry: "Entry") -> str:
+  """The favorite's name in sunnylink's pickers: its group first, so a list of 36 reads by section."""
+  group = GROUPS.get(entry.key)
+  return f"{group} \u00b7 {PICKER_NAMES.get(entry.key, entry.label)}" if group else entry.label
+
+
+def picker_order(entry: "Entry") -> tuple:
+  """None, then the bookmark, then the groups in GROUP_ORDER, alphabetical within each."""
+  if entry.id == BOOKMARK_ID:
+    return (0, "")
+  group = GROUPS.get(entry.key)
+  return (1 + (GROUP_ORDER.index(group) if group in GROUP_ORDER else len(GROUP_ORDER)), picker_label(entry).lower())
 DEFAULT_FAVORITES = (1, 2, 3, BOOKMARK_ID, NONE_ID, NONE_ID, NONE_ID, NONE_ID)
 
 LABELS: dict[str, str] = {  # short labels where sunnylink's titles don't fit a row

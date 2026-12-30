@@ -3,7 +3,8 @@ exactly them."""
 import json
 
 from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import (NONE_ID, BOOKMARK_ID, FAVORITE_PARAMS, IDS, changeable_in_motion,
-                                                                    load_catalog, settings_meta, step_value, value_text)
+                                                                    load_catalog, picker_label, picker_order, settings_meta, step_value,
+                                                                    value_text)
 
 
 def test_every_favorite_is_changeable_in_motion_by_sunnylinks_own_rules():
@@ -35,17 +36,18 @@ def test_sunnylinks_favorite_pickers_offer_exactly_the_catalog():
     values = [o["value"] for o in meta[param]["options"]]
     assert values[0] == NONE_ID and set(values) == set(catalog) | {NONE_ID}, param  # None first, then the catalog
     labels = {o["value"]: o["label"] for o in meta[param]["options"]}
-    assert labels[NONE_ID] == "None" and all(labels[i] == e.label for i, e in catalog.items())
+    assert labels[NONE_ID] == "None" and all(labels[i] == picker_label(e) for i, e in catalog.items())
+    assert values[1:] == [e.id for e in sorted(catalog.values(), key=picker_order)], param  # by group, then name
   assert NONE_ID not in IDS  # never a setting's id
 
 
 def test_values_read_and_step():
   c = load_catalog()
-  stop, personality, offset = c[7], c[5], c[32]
+  stop, curve, offset = c[7], c[9], c[32]
   assert value_text(stop, -3) == "-3 ft" and value_text(offset, 0.05) == "0.05 m"
-  assert value_text(personality, 1) == "Standard" and value_text(c[2], True) == "on"
+  assert value_text(curve, 1) == "Normal" and value_text(c[2], True) == "on"
   assert step_value(stop, 5, 1) == 5 and step_value(stop, -3, -1) == -3
-  assert step_value(personality, 0, -1) == 0
+  assert step_value(curve, 0, -1) == 0
 
 
 def test_a_missing_settings_file_leaves_only_the_bookmark(tmp_path):
@@ -63,3 +65,18 @@ def test_retired_favorites_are_off_the_pickers_and_never_reused():
   for param in FAVORITE_PARAMS:
     assert not {o["value"] for o in meta[param]["options"]} & set(RETIRED), param
   assert len(IDS) == 57 - len(RETIRED)
+  assert 5 in RETIRED and 42 in IDS  # personality off (the distance button's job), turn signals kept
+
+
+def test_every_favorite_is_in_a_group_and_the_pickers_read_by_group():
+  from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import GROUP_ORDER, GROUPS
+  catalog = load_catalog()
+  for e in catalog.values():
+    if e.id != BOOKMARK_ID:
+      assert GROUPS.get(e.key) in GROUP_ORDER, e.key
+  labels = [picker_label(e) for e in sorted(catalog.values(), key=picker_order)]
+  assert labels[0] == "Drop a bookmark"
+  groups = [lbl.split(" \u00b7 ")[0] for lbl in labels[1:]]
+  assert groups == sorted(groups, key=GROUP_ORDER.index)  # each group together, in order
+  assert "Stop signs \u00b7 Assist" in labels and "Speed limit \u00b7 Mode" in labels  # no "Stop signs · Stop signs"
+  assert catalog[42].label == "Turn signals"  # the menu row keeps the short name

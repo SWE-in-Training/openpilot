@@ -11,11 +11,11 @@ from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import BOOKMARK_ID, l
 BT = structs.CarState.ButtonEvent.Type
 
 
-TYPES = {"StopSignDistance": ParamKeyType.INT, "LongitudinalPersonality": ParamKeyType.INT,
+TYPES = {"StopSignDistance": ParamKeyType.INT, "CurveSpeedProfile": ParamKeyType.INT,
          "CameraOffset": ParamKeyType.FLOAT}
 DEFAULTS = {"WheelMenuFavorite1": 1, "WheelMenuFavorite2": 2, "WheelMenuFavorite3": 3, "WheelMenuFavorite4": 4,
             **{f"WheelMenuFavorite{n}": 0 for n in range(5, 9)},
-            "StopSignDistance": 0, "LongitudinalPersonality": 1, "CameraOffset": 0.0}
+            "StopSignDistance": 0, "CurveSpeedProfile": 1, "CameraOffset": 0.0}
 CATALOG = load_catalog()
 
 
@@ -243,8 +243,8 @@ def press(m, t):
 
 
 def test_the_favorites_come_from_their_settings_and_fall_back_to_defaults():
-  m = menu(WheelMenuFavorite1=7, WheelMenuFavorite2=999, WheelMenuFavorite3=5)
-  assert [e.key for e in m.items] == ["StopSignDistance", "RainbowMode", "LongitudinalPersonality", "bookmark"]
+  m = menu(WheelMenuFavorite1=7, WheelMenuFavorite2=999, WheelMenuFavorite3=9)
+  assert [e.key for e in m.items] == ["StopSignDistance", "RainbowMode", "CurveSpeedProfile", "bookmark"]
 
 
 def test_a_range_favorite_opens_steps_and_saves_only_on_a_distance_press():
@@ -292,15 +292,15 @@ def test_cancel_drops_an_adjustment():
 
 
 def test_a_choice_favorite_steps_through_its_options():
-  m = menu(WheelMenuFavorite1=5, LongitudinalPersonality=1)  # Personality: Aggressive 0, Standard 1, Relaxed 2
+  m = menu(WheelMenuFavorite1=9, CurveSpeedProfile=1)  # Curve speed: Gentle 0, Normal 1, Sporty 2
   hold_open(m)
   pick(m)
   press(m, BT.accelCruise)
   assert m.pending == 2
   press(m, BT.accelCruise)
-  assert m.pending == 2                     # stops at the end, no wrap to Aggressive
+  assert m.pending == 2                     # stops at the end, no wrap to Gentle
   pick(m)
-  assert m.params.values["LongitudinalPersonality"] == 2
+  assert m.params.values["CurveSpeedProfile"] == 2
 
 
 def test_a_float_range_writes_a_float():
@@ -410,9 +410,9 @@ def test_every_slot_none_is_as_if_the_menu_were_off():
 
 def test_up_to_eight_favorites_in_any_slots():
   m = menu(WheelMenuFavorite1=7, WheelMenuFavorite2=0, WheelMenuFavorite3=0, WheelMenuFavorite4=2,
-           WheelMenuFavorite6=5, WheelMenuFavorite8=4)
-  assert [e.key for e in m.items] == ["StopSignDistance", "RainbowMode", "LongitudinalPersonality", "bookmark"]
-  m = menu(**{f"WheelMenuFavorite{n}": i for n, i in zip(range(1, 9), (1, 2, 3, 4, 5, 6, 7, 8), strict=True)})
+           WheelMenuFavorite6=9, WheelMenuFavorite8=4)
+  assert [e.key for e in m.items] == ["StopSignDistance", "RainbowMode", "CurveSpeedProfile", "bookmark"]
+  m = menu(**{f"WheelMenuFavorite{n}": i for n, i in zip(range(1, 9), (1, 2, 3, 4, 6, 7, 8, 9), strict=True)})
   assert len(m.items) == 8
   hold_open(m)
   for _ in range(7):

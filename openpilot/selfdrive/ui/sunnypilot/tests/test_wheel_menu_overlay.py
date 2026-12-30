@@ -194,7 +194,7 @@ LONGEST = [32, 13, 12, 47]  # Camera offset, Limit offset, Limit offset type, De
 
 
 @pytest.mark.parametrize("w,h", SIZES)
-@pytest.mark.parametrize("favorites", [FAVS, [7, 5, 32, 4], LONGEST, [7, 4], [32]])  # None slots: fewer rows
+@pytest.mark.parametrize("favorites", [FAVS, [7, 9, 32, 4], LONGEST, [7, 4], [32]])  # None slots: fewer rows
 def test_any_favorites_fit_and_never_overlap(overlay, monkeypatch, w, h, favorites):
   from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
   o, _, ui_state, mp = overlay
@@ -219,10 +219,10 @@ def test_adjusting_shows_the_unsaved_value_and_the_hint(overlay, monkeypatch):
   _draw(o, 2160, 1080)
   texts = [t for t, *_ in drawn.texts]
   assert "2 ft" in texts and any("distance saves" in t for t in texts)
-  mp.setattr(ui_state, "sm", wheel(True, 0, favorites=[5, 2, 3, 4], adjusting=True, pending=2.0), raising=False)
+  mp.setattr(ui_state, "sm", wheel(True, 0, favorites=[9, 2, 3, 4], adjusting=True, pending=2.0), raising=False)
   drawn.texts.clear()
   _draw(o, 2160, 1080)
-  assert "Relaxed" in [t for t, *_ in drawn.texts]
+  assert "Sporty" in [t for t, *_ in drawn.texts]
 
 
 def test_an_unknown_favorite_id_is_skipped(overlay):
@@ -253,7 +253,7 @@ def test_more_than_four_favorites_scroll_to_keep_the_selection_on_screen(overlay
   from openpilot.selfdrive.ui.sunnypilot.onroad import wheel_menu as wm_mod
   from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
   o, _, ui_state, mp = overlay
-  eight = [1, 2, 3, 4, 5, 6, 7, 8]
+  eight = [1, 2, 3, 4, 6, 7, 8, 9]
   labels = [o._catalog[i].label for i in eight]
   sizes = set()
   for index in list(range(8)) + [0]:  # down through all of them, then the wrap back to the top

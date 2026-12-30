@@ -2066,144 +2066,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -2234,144 +2234,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -2402,144 +2402,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -2570,144 +2570,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -2738,144 +2738,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -2906,144 +2906,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -3074,144 +3074,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
@@ -3242,144 +3242,144 @@
                       "label": "Drop a bookmark"
                     },
                     {
-                      "value": 17,
-                      "label": "Auto lane change"
-                    },
-                    {
                       "value": 32,
-                      "label": "Camera offset"
-                    },
-                    {
-                      "value": 46,
-                      "label": "Chevron metrics"
-                    },
-                    {
-                      "value": 41,
-                      "label": "Confidence ball"
+                      "label": "Driving \u00b7 Camera offset"
                     },
                     {
                       "value": 9,
-                      "label": "Curve speed"
-                    },
-                    {
-                      "value": 47,
-                      "label": "Developer UI"
-                    },
-                    {
-                      "value": 50,
-                      "label": "Green light alert"
-                    },
-                    {
-                      "value": 26,
-                      "label": "Lane center assist"
-                    },
-                    {
-                      "value": 40,
-                      "label": "Lane center gauge"
-                    },
-                    {
-                      "value": 21,
-                      "label": "Lane change smooth"
-                    },
-                    {
-                      "value": 52,
-                      "label": "Lane departure warn"
-                    },
-                    {
-                      "value": 28,
-                      "label": "Lane turn desires"
-                    },
-                    {
-                      "value": 29,
-                      "label": "Lane turn speed"
-                    },
-                    {
-                      "value": 51,
-                      "label": "Lead depart alert"
-                    },
-                    {
-                      "value": 13,
-                      "label": "Limit offset"
-                    },
-                    {
-                      "value": 12,
-                      "label": "Limit offset type"
-                    },
-                    {
-                      "value": 11,
-                      "label": "Limit source"
+                      "label": "Driving \u00b7 Curve speed"
                     },
                     {
                       "value": 30,
-                      "label": "Live steer delay"
-                    },
-                    {
-                      "value": 3,
-                      "label": "Model on home"
-                    },
-                    {
-                      "value": 56,
-                      "label": "Navigation"
-                    },
-                    {
-                      "value": 5,
-                      "label": "Personality"
-                    },
-                    {
-                      "value": 8,
-                      "label": "Queue gap"
-                    },
-                    {
-                      "value": 55,
-                      "label": "Quiet mode"
-                    },
-                    {
-                      "value": 2,
-                      "label": "Rainbow mode"
-                    },
-                    {
-                      "value": 20,
-                      "label": "Road edge block"
-                    },
-                    {
-                      "value": 43,
-                      "label": "Road name"
+                      "label": "Driving \u00b7 Live steer delay"
                     },
                     {
                       "value": 1,
-                      "label": "Set Speed Assist"
+                      "label": "Driving \u00b7 Set Speed Assist"
                     },
                     {
                       "value": 27,
-                      "label": "Smooth big model"
-                    },
-                    {
-                      "value": 10,
-                      "label": "Speed limit"
+                      "label": "Driving \u00b7 Smooth big model"
                     },
                     {
                       "value": 31,
-                      "label": "Steer delay"
-                    },
-                    {
-                      "value": 39,
-                      "label": "Steering arc"
-                    },
-                    {
-                      "value": 7,
-                      "label": "Stop position"
+                      "label": "Driving \u00b7 Steer delay"
                     },
                     {
                       "value": 6,
-                      "label": "Stop signs"
+                      "label": "Stop signs \u00b7 Assist"
+                    },
+                    {
+                      "value": 8,
+                      "label": "Stop signs \u00b7 Queue gap"
+                    },
+                    {
+                      "value": 7,
+                      "label": "Stop signs \u00b7 Stop position"
+                    },
+                    {
+                      "value": 13,
+                      "label": "Speed limit \u00b7 Limit offset"
+                    },
+                    {
+                      "value": 12,
+                      "label": "Speed limit \u00b7 Limit offset type"
+                    },
+                    {
+                      "value": 11,
+                      "label": "Speed limit \u00b7 Limit source"
+                    },
+                    {
+                      "value": 10,
+                      "label": "Speed limit \u00b7 Mode"
+                    },
+                    {
+                      "value": 17,
+                      "label": "Lanes \u00b7 Auto lane change"
+                    },
+                    {
+                      "value": 26,
+                      "label": "Lanes \u00b7 Lane center assist"
+                    },
+                    {
+                      "value": 21,
+                      "label": "Lanes \u00b7 Lane change smooth"
+                    },
+                    {
+                      "value": 52,
+                      "label": "Lanes \u00b7 Lane departure warn"
+                    },
+                    {
+                      "value": 28,
+                      "label": "Lanes \u00b7 Lane turn desires"
+                    },
+                    {
+                      "value": 29,
+                      "label": "Lanes \u00b7 Lane turn speed"
+                    },
+                    {
+                      "value": 20,
+                      "label": "Lanes \u00b7 Road edge block"
+                    },
+                    {
+                      "value": 50,
+                      "label": "Alerts \u00b7 Green light alert"
+                    },
+                    {
+                      "value": 51,
+                      "label": "Alerts \u00b7 Lead depart alert"
+                    },
+                    {
+                      "value": 56,
+                      "label": "Alerts \u00b7 Navigation"
+                    },
+                    {
+                      "value": 55,
+                      "label": "Alerts \u00b7 Quiet mode"
+                    },
+                    {
+                      "value": 46,
+                      "label": "Screen \u00b7 Chevron metrics"
+                    },
+                    {
+                      "value": 41,
+                      "label": "Screen \u00b7 Confidence ball"
+                    },
+                    {
+                      "value": 47,
+                      "label": "Screen \u00b7 Developer UI"
+                    },
+                    {
+                      "value": 40,
+                      "label": "Screen \u00b7 Lane center gauge"
+                    },
+                    {
+                      "value": 3,
+                      "label": "Screen \u00b7 Model on home"
+                    },
+                    {
+                      "value": 2,
+                      "label": "Screen \u00b7 Rainbow mode"
+                    },
+                    {
+                      "value": 43,
+                      "label": "Screen \u00b7 Road name"
+                    },
+                    {
+                      "value": 39,
+                      "label": "Screen \u00b7 Steering arc"
                     },
                     {
                       "value": 48,
-                      "label": "True speed"
+                      "label": "Screen \u00b7 True speed"
+                    },
+                    {
+                      "value": 42,
+                      "label": "Screen \u00b7 Turn signals"
                     },
                     {
                       "value": 57,
-                      "label": "UI debug"
+                      "label": "Screen \u00b7 UI debug"
                     }
                   ],
                   "enablement": [
