@@ -122,3 +122,41 @@ def test_its_text_is_big_inside_the_view_and_never_overlaps(overlay, monkeypatch
   if w >= 2000:  # the comma 3X: at least twice the first version's 5% of the view's height
     tallest = max(y1 - y0 for _, _, y0, _, y1 in drawn.texts) / 0.65  # ink height back to font size
     assert tallest >= 2 * 0.05 * h
+
+
+def test_it_steps_aside_for_any_alert(overlay, monkeypatch):
+  # drive feedback: it clashed with Set Speed Assist's own alert; the menu is lowest priority
+  from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
+  o, _, ui_state, mp = overlay
+  for open_, picked in ((True, -1), (False, 1)):
+    sm = wheel(open_, 1, picked, 5)
+    sm["selfdriveState"] = NS(alertSize=1)
+    mp.setattr(ui_state, "sm", sm, raising=False)
+    drawn = Drawn(monkeypatch)
+    _draw(o, 2160, 1080)
+    assert drawn.texts == []
+    sm["selfdriveState"] = NS(alertSize=0)
+    _draw(o, 2160, 1080)
+    assert drawn.texts  # back once it's gone
+  assert not o._failed
+
+
+@pytest.mark.parametrize("w,h", SIZES)
+def test_the_state_is_on_a_solid_pill_beside_its_label(overlay, monkeypatch, w, h):
+  import raylib_nb as rl
+  from openpilot.sunnypilot.selfdrive.car.wheel_menu import ITEMS
+  o, _, ui_state, mp = overlay
+  o._states = {item.param: i % 2 == 0 for i, item in enumerate(ITEMS) if item.param}
+  mp.setattr(ui_state, "sm", wheel(True, 0), raising=False)
+  pills = []
+  rounded = rl.draw_rectangle_rounded
+
+  def record(rect, roundness, segments, color):
+    if color.a == 255:
+      pills.append((rect.x, rect.y, rect.x + rect.width, rect.y + rect.height))
+    rounded(rect, roundness, segments, color)
+  mp.setattr(rl, "draw_rectangle_rounded", record)
+  _draw(o, w, h)
+  assert len(pills) == sum(1 for item in ITEMS if item.param)
+  for x0, y0, x1, y1 in pills:
+    assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h

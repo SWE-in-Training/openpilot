@@ -27,12 +27,24 @@ PANEL = rl.Color(0, 0, 0, 110)        # the road shows through
 HIGHLIGHT = rl.Color(255, 255, 255, 70)
 TEXT = rl.Color(255, 255, 255, 230)
 DIM = rl.Color(255, 255, 255, 150)
-STATE_ON = rl.Color(0x5E, 0xD6, 0x8A, 230)
+STATE_ON = rl.Color(0x2E, 0xB8, 0x5C, 255)   # solid pills: the state reads at a glance (drive feedback)
+STATE_OFF = rl.Color(0x5A, 0x5A, 0x5A, 255)
+STATE_ON_TEXT = rl.Color(0, 0, 0, 255)
+STATE_OFF_TEXT = rl.Color(255, 255, 255, 255)
 TEXT_SCALE = 0.13                     # menu text, of the view's height (was 0.05: too small at a glance)
 NOTE_SCALE = 0.11                     # the note after a pick (was 0.045)
 ROW = 1.45                            # row height, in text sizes
 PAD = 0.4                             # panel padding, in text sizes
 STATES_EVERY = 15                     # frames between reads of the items' on/off states
+
+
+def alert_showing() -> bool:
+  """An openpilot alert is on screen. The menu is lowest priority: it steps aside for any alert (Set Speed Assist's
+  own included) and comes back when it's gone; card keeps running it either way."""
+  try:
+    return int(ui_state.sm["selfdriveState"].alertSize) != 0
+  except Exception:
+    return False
 
 
 def read_wheel_menu():
@@ -90,7 +102,7 @@ class WheelMenuOverlay(Widget):
       return
     try:
       wm = read_wheel_menu()
-      if wm is None:
+      if wm is None or alert_showing():
         return
       if wm.open:
         self._draw_menu(rect, int(wm.index))
@@ -105,13 +117,19 @@ class WheelMenuOverlay(Widget):
       return ""
     return "on" if self._states.get(item.param, False) else "off"
 
+  def _row_units(self) -> float:
+    """The widest row, label + gap + state pill, in text sizes."""
+    label = max(measure_text_cached(self._font, item.label, 100).x for item in ITEMS) / 100
+    pill = measure_text_cached(self._font, "off", 80).x / 100 + 0.8   # 0.8-size text + its padding
+    return label + 0.8 + pill + PAD
+
   def _menu_size(self, rect: rl.Rectangle) -> float:
     """Text size: TEXT_SCALE of the view's height (2.6x the first version, read at a glance), shrunk only so every
     row fits the view's height and the longest row its width."""
     rows = len(ITEMS)
     size = rect.height * TEXT_SCALE
     size = min(size, rect.height * 0.9 / (ROW * rows + 2 * PAD))
-    widest = max(measure_text_cached(self._font, item.label + "  off", 100).x for item in ITEMS) / 100
+    widest = self._row_units()
     size = min(size, rect.width * 0.92 / (widest + 2 * PAD))
     return max(size, 16)
 
@@ -119,8 +137,7 @@ class WheelMenuOverlay(Widget):
     size = self._menu_size(rect)
     row_h = size * ROW
     pad = size * PAD
-    width = min(rect.width * 0.92, size * (max(measure_text_cached(self._font, item.label + "  off", 100).x
-                                                for item in ITEMS) / 100 + 2 * PAD))
+    width = min(rect.width * 0.92, size * (self._row_units() + 2 * PAD))
     height = pad * 2 + row_h * len(ITEMS)
     panel = rl.Rectangle(rect.x + (rect.width - width) / 2, rect.y + (rect.height - height) / 2, width, height)
     rl.draw_rectangle_rounded(panel, 0.08, 10, PANEL)
@@ -132,9 +149,18 @@ class WheelMenuOverlay(Widget):
       rl.draw_text_ex(self._font, item.label, rl.Vector2(row.x + pad * 0.5, text_y), size, 0, TEXT if i == index else DIM)
       state = self._label_state(i)
       if state:
-        sz = measure_text_cached(self._font, state, int(size))
-        color = STATE_ON if state == "on" else DIM
-        rl.draw_text_ex(self._font, state, rl.Vector2(row.x + row.width - pad * 0.5 - sz.x, text_y), size, 0, color)
+        self._draw_pill(state, size, row.x + row.width - pad * 0.5, row.y + row_h / 2)
+
+  def _draw_pill(self, state: str, size: float, right: float, mid_y: float) -> None:
+    """The state on a solid pill, right-aligned at right and centred on mid_y: green "on", gray "off"."""
+    text_size = size * 0.8
+    sz = measure_text_cached(self._font, state, int(text_size))
+    w_pad, h = text_size * 0.5, size * 1.05
+    pill = rl.Rectangle(right - sz.x - 2 * w_pad, mid_y - h / 2, sz.x + 2 * w_pad, h)
+    on = state == "on"
+    rl.draw_rectangle_rounded(pill, 1.0, 12, STATE_ON if on else STATE_OFF)
+    rl.draw_text_ex(self._font, state, rl.Vector2(pill.x + w_pad, mid_y - text_size / 2), text_size, 0,
+                    STATE_ON_TEXT if on else STATE_OFF_TEXT)
 
   def _draw_note(self, rect: rl.Rectangle, picked: int) -> None:
     item = ITEMS[picked]
