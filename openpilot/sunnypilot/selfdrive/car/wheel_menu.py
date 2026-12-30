@@ -56,7 +56,14 @@ BOOKMARK = next(i for i, item in enumerate(ITEMS) if item.key == "bookmark")
 
 
 def _event(button_type, pressed: bool):
-  return structs.CarState.ButtonEvent(pressed=pressed, type=button_type)
+  return structs.CarState.ButtonEvent(pressed=bool(pressed), type=button_type)
+
+
+def _copies(events) -> list:
+  """Fresh copies of button events. CS is a capnp message in card: putting its own buttonEvents elements back into
+  it blanks them (the list is re-made before they're read), and every up/down came out as unknown, released, so the
+  set speed never changed (drive 00000051)."""
+  return [_event(be.type, be.pressed) for be in events]
 
 
 class WheelMenu:
@@ -84,7 +91,7 @@ class WheelMenu:
     car sent them. card is the car's control loop; a menu must never stop it."""
     if self.failed:
       return
-    events = list(CS.buttonEvents)
+    events = _copies(CS.buttonEvents)
     try:
       self.update(CS, long_ready)
       self.fill(wm_msg)
@@ -129,7 +136,7 @@ class WheelMenu:
           continue
       if be.type == ButtonType.cancel and be.pressed and self.open:
         self._close()  # and cancel still does what it does
-      events_out.append(be)
+      events_out.append(_event(be.type, be.pressed))
 
     if self.gap_held and not gap_released:
       self.gap_held += 1
@@ -153,7 +160,8 @@ class WheelMenu:
       if self.idle >= IDLE_FRAMES or not CS.cruiseState.available:
         self._close()
 
-    CS.buttonEvents = events_out
+    if events_out != [] or len(CS.buttonEvents):
+      CS.buttonEvents = events_out  # fresh copies only (_copies)
 
   def _move(self, step: int) -> None:
     self.index = (self.index + step) % len(ITEMS)

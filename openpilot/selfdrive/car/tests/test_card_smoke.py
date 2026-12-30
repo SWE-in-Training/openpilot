@@ -64,7 +64,7 @@ def test_card_runs_the_wheel_menu():
   press picks (rainbow mode), and none of those presses are published."""
   from opendbc.car import structs
   BT = structs.CarState.ButtonEvent.Type
-  script = {10: (BT.gapAdjustCruise, True), 70: (BT.gapAdjustCruise, False), 75: (BT.decelCruise, True),
+  script = {2: (BT.decelCruise, True), 3: (BT.decelCruise, False), 10: (BT.gapAdjustCruise, True), 70: (BT.gapAdjustCruise, False), 75: (BT.decelCruise, True),
             76: (BT.decelCruise, False), 80: (BT.gapAdjustCruise, True), 81: (BT.gapAdjustCruise, False)}
   with OpenpilotPrefix(create_dirs_on_enter=True, clean_dirs_on_exit=True):
     from openpilot.selfdrive.car.card import Car
@@ -99,7 +99,7 @@ def test_card_runs_the_wheel_menu():
     publish = card.state_publish
 
     def capture(CS, CS_SP, RD):
-      published.append(([(be.type, be.pressed) for be in CS.buttonEvents], bool(CS_SP.zoompilot.wheelMenu.open),
+      published.append(([(str(be.type), be.pressed) for be in CS.buttonEvents], bool(CS_SP.zoompilot.wheelMenu.open),
                         int(CS_SP.zoompilot.wheelMenu.index)))
       return publish(CS, CS_SP, RD)
     with mock.patch.object(card.CI, 'update', update_with_buttons), mock.patch.object(card, 'state_publish', capture):
@@ -116,6 +116,10 @@ def test_card_runs_the_wheel_menu():
         time.sleep(0.005)
         card.step()
     assert not card.wheel_menu.failed
+    # with the menu closed a press is published as it came (drive 00000051: they came out "unknown, released")
+    seen = [e for events, _, _ in published[:10] for e in events]
+    assert ("decelCruise", True) in seen and ("decelCruise", False) in seen
+    assert all(t != "unknown" for events, _, _ in published for t, _ in events)
     assert any(is_open for _, is_open, _ in published)
     assert all(events == [] for events, _, _ in published[10:])  # nothing from the menu's presses got out
     assert any(is_open and index == 1 for _, is_open, index in published)

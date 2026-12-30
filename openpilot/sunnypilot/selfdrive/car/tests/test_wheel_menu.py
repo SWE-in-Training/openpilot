@@ -160,3 +160,54 @@ def test_a_fault_turns_it_off_and_leaves_the_buttons_alone():
   assert m.failed and w.open is False
   assert [(be.type, be.pressed) for be in c.buttonEvents] == [(BT.decelCruise, True)]
   m.safe_update(c, w, True)  # and stays out of the way
+
+
+def capnp_cs(*events, available=True):
+  """A CarState as card has it: a capnp message, events inside its own list (as VW's carstate builds them)."""
+  from opendbc.car.structs import car
+  c = car.CarState.new_message()
+  c.buttonEvents = [structs.CarState.ButtonEvent(pressed=p, type=t) for t, p in events]
+  c.cruiseState.available = available
+  return c
+
+
+def test_on_a_capnp_car_state_a_closed_menu_passes_every_press_as_it_came():
+  # drive 00000051: putting the message's own elements back blanked them; every up/down came out "unknown,
+  # released" and the set speed never changed
+  m = menu()
+  for name in ("accelCruise", "decelCruise", "setCruise", "resumeCruise", "cancel"):
+    for pressed in (True, False):
+      c = capnp_cs((getattr(BT, name), pressed))
+      m.safe_update(c, NS(), True)
+      assert [(str(be.type), be.pressed) for be in c.buttonEvents] == [(name, pressed)]
+
+
+def test_on_a_capnp_car_state_the_menu_still_works():
+  m = menu(RainbowMode=False)
+  c = capnp_cs((BT.gapAdjustCruise, True))
+  m.safe_update(c, NS(), True)
+  for _ in range(wm.OPEN_FRAMES):
+    m.safe_update(capnp_cs(), NS(), True)
+  c = capnp_cs((BT.gapAdjustCruise, False), (BT.decelCruise, True))
+  m.safe_update(c, NS(), True)
+  assert m.open and m.index == 1 and len(c.buttonEvents) == 0
+  c = capnp_cs((BT.decelCruise, False), (BT.gapAdjustCruise, True))
+  m.safe_update(c, NS(), True)
+  assert len(c.buttonEvents) == 0
+  c = capnp_cs((BT.gapAdjustCruise, False))
+  m.safe_update(c, NS(), True)
+  assert not m.open and m.params.values["RainbowMode"] is True and len(c.buttonEvents) == 0
+  c = capnp_cs((BT.gapAdjustCruise, True), (BT.gapAdjustCruise, False))  # a short press, closed: passes as one
+  m.safe_update(c, NS(), True)
+  assert [(str(be.type), be.pressed) for be in c.buttonEvents] == [("gapAdjustCruise", True), ("gapAdjustCruise", False)]
+
+
+def test_a_fault_on_a_capnp_car_state_leaves_the_presses_intact():
+  m = menu()
+
+  def boom(*a, **k):
+    raise RuntimeError("bug")
+  m.update = boom
+  c = capnp_cs((BT.decelCruise, True))
+  m.safe_update(c, NS(), True)
+  assert [(str(be.type), be.pressed) for be in c.buttonEvents] == [("decelCruise", True)]
