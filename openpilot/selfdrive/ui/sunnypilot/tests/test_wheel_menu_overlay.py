@@ -127,8 +127,11 @@ def test_its_text_is_big_inside_the_view_and_never_overlaps(overlay, monkeypatch
 
 def test_it_steps_aside_for_any_alert(overlay, monkeypatch):
   # drive feedback: it clashed with Set Speed Assist's own alert; the menu is lowest priority
+  from openpilot.selfdrive.ui.sunnypilot.onroad import wheel_menu as wm_mod
   from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
   o, _, ui_state, mp = overlay
+  clock = [1000.0]
+  mp.setattr(wm_mod.time, "monotonic", lambda: clock[0])
   for open_, picked in ((True, -1), (False, 1)):
     sm = wheel(open_, 1, picked, 5)
     sm["selfdriveState"] = NS(alertSize=1)
@@ -138,7 +141,33 @@ def test_it_steps_aside_for_any_alert(overlay, monkeypatch):
     assert drawn.texts == []
     sm["selfdriveState"] = NS(alertSize=0)
     _draw(o, 2160, 1080)
+    assert drawn.texts == []  # the alert is still fading out on the comma four
+    clock[0] += wm_mod.ALERT_GRACE + 0.05
+    _draw(o, 2160, 1080)
     assert drawn.texts  # back once it's gone
+  assert not o._failed
+
+
+def test_it_steps_aside_for_the_speed_limit_prompt(overlay, monkeypatch):
+  # drive feedback: it showed over Speed Limit Assist's prompt, which on the comma 3X is drawn by the sign, not an alert
+  from openpilot.cereal import custom
+  from openpilot.selfdrive.ui.sunnypilot.onroad import wheel_menu as wm_mod
+  from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
+  o, _, ui_state, mp = overlay
+  clock = [1000.0]
+  mp.setattr(wm_mod.time, "monotonic", lambda: clock[0])
+  states = custom.LongitudinalPlanSP.SpeedLimit.AssistState
+  sm = wheel(True, 1)
+  sm["selfdriveState"] = NS(alertSize=0)
+  sm["longitudinalPlanSP"] = NS(speedLimit=NS(assist=NS(state=states.preActive)))
+  mp.setattr(ui_state, "sm", sm, raising=False)
+  drawn = Drawn(monkeypatch)
+  _draw(o, 2160, 1080)
+  assert drawn.texts == []
+  sm["longitudinalPlanSP"] = NS(speedLimit=NS(assist=NS(state=states.active)))
+  clock[0] += wm_mod.ALERT_GRACE + 0.05
+  _draw(o, 2160, 1080)
+  assert drawn.texts
   assert not o._failed
 
 

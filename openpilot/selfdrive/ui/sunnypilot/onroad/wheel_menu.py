@@ -13,13 +13,14 @@ It only reads: card has already decided what each press did. The one thing it do
 since the UI owns that message. Anything it can't read draws nothing, and a fault turns it off for this run:
 the onroad view must keep drawing.
 """
+import time
 from collections.abc import Callable
 
 import raylib_nb as rl
 
 from openpilot.common.swaglog import cloudlog
 from openpilot.selfdrive.ui.ui_state import ui_state
-from openpilot.sunnypilot.selfdrive.car.wheel_menu import PICKED_SHOW_FRAMES, read_value
+from openpilot.sunnypilot.selfdrive.car.wheel_menu import PICKED_SHOW_FRAMES, read_value, sla_prompting
 from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import BOOKMARK_ID, Entry, load_catalog, value_text
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 from openpilot.system.ui.lib.text_measure import measure_text_cached
@@ -42,15 +43,22 @@ ROW = 1.45                            # row height, in text sizes
 PAD = 0.4                             # panel padding, in text sizes
 PILL_TEXT = 0.8                       # pill text, of the menu's text size
 STATES_EVERY = 15                     # frames between reads of the favorites' values
+ALERT_GRACE = 0.8                     # s hidden after an alert ends: the comma four's alerts fade out over about that
 NOTE_READ_EVERY = 5                   # and while a pick's note shows: card's write lands a few frames after the pick
 ADJUST_HINT = "up/down change, distance saves"
 
 
 def alert_showing() -> bool:
-  """An openpilot alert is on screen. The menu is lowest priority: it steps aside for any alert (Set Speed Assist's
-  own included) and comes back when it's gone; card keeps running it either way."""
+  """An openpilot alert is on screen, or Speed Limit Assist is prompting for + or - (on the comma 3X its prompt is
+  drawn by the speed limit sign, not sent as an alert). The menu is lowest priority: it steps aside for either,
+  and card closes it for the prompt so the presses reach Speed Limit Assist."""
   try:
-    return int(ui_state.sm["selfdriveState"].alertSize) != 0
+    if int(ui_state.sm["selfdriveState"].alertSize) != 0:
+      return True
+  except Exception:
+    pass
+  try:
+    return sla_prompting(ui_state.sm["longitudinalPlanSP"])
   except Exception:
     return False
 
@@ -84,6 +92,7 @@ class WheelMenuOverlay(Widget):
     self._metric = False
     self._frame = 0
     self._last_picked_frames = 0xFFFF
+    self._alert_seen = float("-inf")
     self._failed = False
 
   def set_bookmark_callback(self, callback: Callable[[], None]) -> None:
@@ -130,7 +139,13 @@ class WheelMenuOverlay(Widget):
       return
     try:
       wm = read_wheel_menu()
-      if wm is None or alert_showing():
+      if wm is None:
+        return
+      now = time.monotonic()
+      if alert_showing():
+        self._alert_seen = now
+        return
+      if now - self._alert_seen < ALERT_GRACE:
         return
       rows = self._rows(wm)
       if not rows:

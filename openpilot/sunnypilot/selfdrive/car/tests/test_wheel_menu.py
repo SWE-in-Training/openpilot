@@ -331,3 +331,54 @@ def test_a_fault_while_starting_leaves_it_off_not_card():
   c = cs((BT.decelCruise, True))
   m.safe_update(c, NS(), True)
   assert [(be.type, be.pressed) for be in c.buttonEvents] == [(BT.decelCruise, True)]
+
+
+# drive feedback: the menu showed over Speed Limit Assist's prompt. Its + and - are the prompt's.
+def prompt_step(m, *events, prompt=True):
+  c = cs(*events)
+  m.update(c, True, prompt)
+  return [(be.type, be.pressed) for be in c.buttonEvents]
+
+
+def test_a_speed_limit_prompt_closes_it_unsaved_and_up_reaches_the_prompt():
+  m = menu(WheelMenuFavorite1=7, StopSignDistance=0)
+  hold_open(m)
+  pick(m)
+  press(m, BT.accelCruise)
+  assert m.adjusting and m.pending == 1
+  assert prompt_step(m) == [] and not m.open
+  assert m.params.values["StopSignDistance"] == 0  # the unsaved change is dropped
+  assert prompt_step(m, (BT.accelCruise, True)) == [(BT.accelCruise, True)]
+  assert prompt_step(m, (BT.accelCruise, False)) == [(BT.accelCruise, False)]
+
+
+def test_a_hold_during_a_speed_limit_prompt_does_not_open_it():
+  m = menu()
+  prompt_step(m, (BT.gapAdjustCruise, True))
+  for _ in range(wm.OPEN_FRAMES + 10):
+    prompt_step(m)
+  assert not m.open
+  prompt_step(m, (BT.gapAdjustCruise, False))
+  assert not m.open
+  hold_open(m)  # and once the prompt is gone it opens as always
+
+
+def test_a_press_the_menu_took_is_not_let_go_as_a_speed_change_when_a_prompt_closes_it():
+  m = menu()
+  hold_open(m)
+  assert step(m, (BT.accelCruise, True)) == []
+  assert prompt_step(m) == [] and not m.open
+  assert prompt_step(m, (BT.accelCruise, False)) == []  # its release alone would raise the set speed
+
+
+def test_card_passes_the_speed_limit_state():
+  from openpilot.cereal import custom
+  states = custom.LongitudinalPlanSP.SpeedLimit.AssistState
+  assert wm.sla_prompting(NS(speedLimit=NS(assist=NS(state=states.preActive))))
+  assert not wm.sla_prompting(NS(speedLimit=NS(assist=NS(state=states.active))))
+  assert not wm.sla_prompting(None) and not wm.sla_prompting(NS())  # anything odd: no prompt, never a fault
+  m = menu()
+  hold_open(m)
+  c = cs()
+  m.safe_update(c, NS(), True, NS(speedLimit=NS(assist=NS(state=states.preActive))))
+  assert not m.open and not m.failed

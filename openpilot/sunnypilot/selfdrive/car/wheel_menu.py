@@ -23,6 +23,7 @@ menu's: the follow distance still steps on a short press, and selfdrived's own h
 Only with openpilot longitudinal: on a car whose own cruise reads the buttons, it would still see the presses.
 """
 from opendbc.car import structs
+from openpilot.cereal import custom
 from openpilot.common.params import Params, ParamKeyType
 from openpilot.common.swaglog import cloudlog
 from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import Entry, favorites, load_catalog, step_value
@@ -70,6 +71,17 @@ def write_value(params, entry: Entry, value) -> None:
   params.put(entry.key, value)
 
 
+SLA_PROMPT = custom.LongitudinalPlanSP.SpeedLimit.AssistState.preActive
+
+
+def sla_prompting(lp_sp) -> bool:
+  """Speed Limit Assist is asking for + or - (its preActive prompt). Those presses are its, so the menu steps aside."""
+  try:
+    return lp_sp is not None and lp_sp.speedLimit.assist.state == SLA_PROMPT
+  except Exception:
+    return False
+
+
 class WheelMenu:
   def __init__(self, CP: structs.CarParams, params: Params | None = None, catalog: dict[int, Entry] | None = None):
     self.long = CP.openpilotLongitudinalControl
@@ -100,14 +112,14 @@ class WheelMenu:
     if not self.open:  # never change the list under someone using it
       self.items = favorites(self.params, self.catalog)
 
-  def safe_update(self, CS, wm_msg, long_ready: bool) -> None:
+  def safe_update(self, CS, wm_msg, long_ready: bool, lp_sp=None) -> None:
     """update() and fill() for card: a fault here turns the menu off for the drive and leaves the buttons as the
     car sent them. card is the car's control loop; a menu must never stop it."""
     if self.failed:
       return
     events = _copies(CS.buttonEvents)
     try:
-      self.update(CS, long_ready)
+      self.update(CS, long_ready, sla_prompting(lp_sp))
       self.fill(wm_msg)
     except Exception:
       cloudlog.exception("wheel menu failed, off for this drive")
@@ -118,9 +130,12 @@ class WheelMenu:
       except Exception:
         pass
 
-  def update(self, CS, long_ready: bool = True) -> None:
+  def update(self, CS, long_ready: bool = True, yield_buttons: bool = False) -> None:
     """Take the menu's presses out of CS.buttonEvents (in place) and step the menu. long_ready: openpilot
-    longitudinal with nothing stock reading the buttons (Mazda's cruise before the radar takeover still does)."""
+    longitudinal with nothing stock reading the buttons (Mazda's cruise before the radar takeover still does).
+    yield_buttons: something else on screen wants up/down now (Speed Limit Assist's prompt): an open menu closes,
+    with any change unsaved, and a hold doesn't open it, so the presses reach it. Releases of presses the menu
+    already took are still swallowed, so none arrives on its own as a speed change."""
     self.frame += 1
     if self.frame % PARAMS_FRAMES == 0:
       self._read_params()
@@ -131,6 +146,8 @@ class WheelMenu:
         self.gap_held, self.gap_owned, self.owned = 0, False, set()
       return
 
+    if yield_buttons and self.open:
+      self._close()
     events_out = []
     gap_released = False
     for be in CS.buttonEvents:
@@ -154,7 +171,8 @@ class WheelMenu:
 
     if self.gap_held and not gap_released:
       self.gap_held += 1
-      if not self.open and self.gap_held >= OPEN_FRAMES and CS.cruiseState.available and self.items:
+      if not self.open and self.gap_held >= OPEN_FRAMES and CS.cruiseState.available and self.items \
+         and not yield_buttons:
         self.open, self.index, self.idle, self.gap_owned = True, 0, 0, True
         self.adjusting, self.pending = False, None
 

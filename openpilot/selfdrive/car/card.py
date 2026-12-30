@@ -216,7 +216,8 @@ class Car:
 
     # zoompilot: the wheel menu's presses never reach the cruise speed (or selfdrived)
     self.wheel_menu.safe_update(CS, CS_SP.zoompilot.wheelMenu,
-                                self.CP.openpilotLongitudinalControl and self.card_ext.stock_ecu_state in OWNED)
+                                self.CP.openpilotLongitudinalControl and self.card_ext.stock_ecu_state in OWNED,
+                                self.sm['longitudinalPlanSP'])
 
     self.v_cruise_helper.update_speed_limit_assist(self.is_metric, self.sm['longitudinalPlanSP'])
     self.v_cruise_helper.update_v_cruise(CS, self.sm['carControl'].enabled, self.is_metric)
