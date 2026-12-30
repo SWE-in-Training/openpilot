@@ -43,6 +43,7 @@ ROW = 1.45                            # row height, in text sizes
 PAD = 0.4                             # panel padding, in text sizes
 PILL_TEXT = 0.8                       # pill text, of the menu's text size
 STATES_EVERY = 15                     # frames between reads of the favorites' values
+VISIBLE_ROWS = 4                      # rows on screen at once; more favorites scroll
 ALERT_GRACE = 0.8                     # s hidden after an alert ends: the comma four's alerts fade out over about that
 NOTE_READ_EVERY = 5                   # and while a pick's note shows: card's write lands a few frames after the pick
 ADJUST_HINT = "up/down change, distance saves"
@@ -93,6 +94,7 @@ class WheelMenuOverlay(Widget):
     self._frame = 0
     self._last_picked_frames = 0xFFFF
     self._alert_seen = float("-inf")
+    self._scroll = 0                     # first row on screen
     self._failed = False
 
   def set_bookmark_callback(self, callback: Callable[[], None]) -> None:
@@ -150,6 +152,8 @@ class WheelMenuOverlay(Widget):
       rows = self._rows(wm)
       if not rows:
         return
+      if not wm.open:
+        self._scroll = 0
       if wm.open:
         pending = float(wm.pending) if wm.adjusting else None
         self._draw_menu(rect, rows, min(int(wm.index), len(rows) - 1), pending)
@@ -177,24 +181,44 @@ class WheelMenuOverlay(Widget):
     return widest + PAD
 
   def _menu_size(self, rect: rl.Rectangle, rows: list[Entry]) -> float:
-    """Text size: TEXT_SCALE of the view's height (2.6x the first version, read at a glance), shrunk only so every
-    row and the hint fit the view's height and the longest row its width."""
+    """Text size: TEXT_SCALE of the view's height (2.6x the first version, read at a glance), shrunk only so the rows on
+    screen and the hint fit the view's height and the longest row (of all of them, so scrolling never resizes it) its
+    width."""
+    shown = min(len(rows), VISIBLE_ROWS)
     size = rect.height * TEXT_SCALE
-    size = min(size, rect.height * 0.9 / (ROW * len(rows) + 2 * PAD + HINT_SCALE * 1.4))
+    size = min(size, rect.height * 0.9 / (ROW * shown + 2 * PAD + HINT_SCALE * 1.4))
     size = min(size, rect.width * 0.92 / (self._row_units(rows) + 2 * PAD))
     return max(size, 14)
+
+  def _window(self, n: int, index: int) -> int:
+    """The first row on screen: moved only as far as keeps the selection in view (a wrap jumps to the other end)."""
+    shown = min(n, VISIBLE_ROWS)
+    if index < self._scroll:
+      self._scroll = index
+    elif index >= self._scroll + shown:
+      self._scroll = index - shown + 1
+    self._scroll = min(max(self._scroll, 0), n - shown)
+    return self._scroll
 
   def _draw_menu(self, rect: rl.Rectangle, rows: list[Entry], index: int, pending: float | None) -> None:
     size = self._menu_size(rect, rows)
     row_h = size * ROW
     pad = size * PAD
+    first = self._window(len(rows), index)
+    shown = rows[first:first + VISIBLE_ROWS]
     width = min(rect.width * 0.92, size * (self._row_units(rows) + 2 * PAD))
-    height = pad * 2 + row_h * len(rows)
+    height = pad * 2 + row_h * len(shown)
     hint_h = size * HINT_SCALE * 1.4
     panel = rl.Rectangle(rect.x + (rect.width - width) / 2, rect.y + (rect.height - height - hint_h) / 2, width, height)
     rl.draw_rectangle_rounded(panel, 0.08, 10, PANEL)
-    for i, entry in enumerate(rows):
-      row = rl.Rectangle(panel.x + pad * 0.5, panel.y + pad + i * row_h, panel.width - pad, row_h)
+    bar_w, bar_h = size * 1.2, max(pad * 0.2, 2.0)
+    if first > 0:                        # more above: a short bar in the top padding
+      rl.draw_rectangle_rounded(rl.Rectangle(panel.x + (width - bar_w) / 2, panel.y + (pad - bar_h) / 2, bar_w, bar_h), 1.0, 6, DIM)
+    if first + len(shown) < len(rows):   # more below: and in the bottom padding
+      rl.draw_rectangle_rounded(rl.Rectangle(panel.x + (width - bar_w) / 2, panel.y + height - (pad + bar_h) / 2, bar_w, bar_h),
+                                1.0, 6, DIM)
+    for i, entry in enumerate(shown, first):
+      row = rl.Rectangle(panel.x + pad * 0.5, panel.y + pad + (i - first) * row_h, panel.width - pad, row_h)
       if i == index:
         rl.draw_rectangle_rounded(row, 0.25, 8, HIGHLIGHT)
       text_y = row.y + (row_h - size) / 2

@@ -246,3 +246,24 @@ def test_a_picked_toggle_shows_its_new_value_once_card_has_written_it(overlay):
     _draw(o, 800, 400)
   assert o._values["RainbowMode"] is True
   assert not o._failed
+
+
+@pytest.mark.parametrize("w,h", SIZES)
+def test_more_than_four_favorites_scroll_to_keep_the_selection_on_screen(overlay, monkeypatch, w, h):
+  from openpilot.selfdrive.ui.sunnypilot.onroad import wheel_menu as wm_mod
+  from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
+  o, _, ui_state, mp = overlay
+  eight = [1, 2, 3, 4, 5, 6, 7, 8]
+  labels = [o._catalog[i].label for i in eight]
+  sizes = set()
+  for index in list(range(8)) + [0]:  # down through all of them, then the wrap back to the top
+    mp.setattr(ui_state, "sm", wheel(True, index, favorites=eight), raising=False)
+    drawn = Drawn(monkeypatch)
+    _draw(o, w, h)
+    shown = [t[0] for t in drawn.texts if t[0] in labels]
+    assert len(shown) == wm_mod.VISIBLE_ROWS and labels[index] in shown, (index, shown)
+    for t, x0, y0, x1, y1 in drawn.texts:
+      assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h
+    sizes.add(round(o._menu_size(o._rect, [o._catalog[i] for i in eight]), 3))
+  assert len(sizes) == 1  # scrolling never resizes it
+  assert not o._failed

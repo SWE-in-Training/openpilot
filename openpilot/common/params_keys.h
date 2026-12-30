@@ -315,6 +315,10 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     {"WheelMenuFavorite2", {PERSISTENT | BACKUP, INT, "2"}},  // wheel_menu_catalog id
     {"WheelMenuFavorite3", {PERSISTENT | BACKUP, INT, "3"}},  // wheel_menu_catalog id
     {"WheelMenuFavorite4", {PERSISTENT | BACKUP, INT, "4"}},  // wheel_menu_catalog id
+    {"WheelMenuFavorite5", {PERSISTENT | BACKUP, INT, "0"}},  // wheel_menu_catalog id, 0: None
+    {"WheelMenuFavorite6", {PERSISTENT | BACKUP, INT, "0"}},  // wheel_menu_catalog id, 0: None
+    {"WheelMenuFavorite7", {PERSISTENT | BACKUP, INT, "0"}},  // wheel_menu_catalog id, 0: None
+    {"WheelMenuFavorite8", {PERSISTENT | BACKUP, INT, "0"}},  // wheel_menu_catalog id, 0: None
 
     // Torque lateral control custom params
     {"CustomTorqueParams", {PERSISTENT | BACKUP , BOOL}},

@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 
 # sunnypilot/selfdrive/car -> sunnypilot/sunnylink: found from here, whatever the checkout's layout
 SETTINGS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sunnylink", "settings_ui.json")
-FAVORITE_PARAMS = ("WheelMenuFavorite1", "WheelMenuFavorite2", "WheelMenuFavorite3", "WheelMenuFavorite4")
+FAVORITE_PARAMS = tuple(f"WheelMenuFavorite{n}" for n in range(1, 9))  # up to 8; the menu shows 4 at a time and scrolls
 BOOKMARK_ID = 4
 NONE_ID = 0  # a slot left empty: the menu shows only the others, with no gap
 BOOKMARK_KEY = "bookmark"
@@ -44,7 +44,7 @@ IDS: dict[int, str] = {
   47: "DevUIInfo", 48: "TrueVEgoUI", 49: "HideVEgoUI", 50: "GreenLightAlert", 51: "LeadDepartAlert",
   52: "IsLdwEnabled", 53: "AlwaysOnDM", 54: "IsMetric", 55: "QuietMode", 56: "NavigationEnabled", 57: "ShowDebugInfo",
 }
-DEFAULT_FAVORITES = (1, 2, 3, BOOKMARK_ID)
+DEFAULT_FAVORITES = (1, 2, 3, BOOKMARK_ID, NONE_ID, NONE_ID, NONE_ID, NONE_ID)
 
 LABELS: dict[str, str] = {  # short labels where sunnylink's titles don't fit a row
   "ExperimentalModeSetSpeed": "Set Speed Assist", "RainbowMode": "Rainbow mode", "HomeShowActiveModel": "Model on home",
@@ -155,9 +155,11 @@ def favorites(params, catalog: dict[int, Entry]) -> list[Entry]:
       i = int(params.get(param, return_default=True))
     except (TypeError, ValueError):
       i = -1
-    if i == NONE_ID:
-      continue
-    out.append(catalog.get(i) or catalog.get(DEFAULT_FAVORITES[slot]) or catalog[BOOKMARK_ID])
+    entry = catalog.get(i) if i != NONE_ID else None
+    if entry is None and i != NONE_ID and DEFAULT_FAVORITES[slot] != NONE_ID:
+      entry = catalog.get(DEFAULT_FAVORITES[slot]) or catalog[BOOKMARK_ID]
+    if entry is not None:
+      out.append(entry)
   return out
 
 

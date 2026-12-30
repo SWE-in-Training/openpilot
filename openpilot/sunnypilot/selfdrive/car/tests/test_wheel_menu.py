@@ -14,6 +14,7 @@ BT = structs.CarState.ButtonEvent.Type
 TYPES = {"StopSignDistance": ParamKeyType.INT, "LongitudinalPersonality": ParamKeyType.INT,
          "CameraOffset": ParamKeyType.FLOAT}
 DEFAULTS = {"WheelMenuFavorite1": 1, "WheelMenuFavorite2": 2, "WheelMenuFavorite3": 3, "WheelMenuFavorite4": 4,
+            **{f"WheelMenuFavorite{n}": 0 for n in range(5, 9)},
             "StopSignDistance": 0, "LongitudinalPersonality": 1, "CameraOffset": 0.0}
 CATALOG = load_catalog()
 
@@ -405,3 +406,22 @@ def test_every_slot_none_is_as_if_the_menu_were_off():
   assert not m.open
   assert out == [(BT.gapAdjustCruise, True), (BT.gapAdjustCruise, False)]  # the hold reaches selfdrived as it came
   assert step(m, (BT.accelCruise, True), (BT.accelCruise, False)) == [(BT.accelCruise, True), (BT.accelCruise, False)]
+
+
+def test_up_to_eight_favorites_in_any_slots():
+  m = menu(WheelMenuFavorite1=7, WheelMenuFavorite2=0, WheelMenuFavorite3=0, WheelMenuFavorite4=2,
+           WheelMenuFavorite6=5, WheelMenuFavorite8=4)
+  assert [e.key for e in m.items] == ["StopSignDistance", "RainbowMode", "LongitudinalPersonality", "bookmark"]
+  m = menu(**{f"WheelMenuFavorite{n}": i for n, i in zip(range(1, 9), (1, 2, 3, 4, 5, 6, 7, 8), strict=True)})
+  assert len(m.items) == 8
+  hold_open(m)
+  for _ in range(7):
+    press(m, BT.decelCruise)
+  assert m.index == 7
+  press(m, BT.decelCruise)
+  assert m.index == 0  # wraps over all eight
+
+
+def test_a_bad_id_in_a_new_slot_is_left_out_not_a_bookmark():
+  m = menu(WheelMenuFavorite5=999)
+  assert [e.key for e in m.items] == ["ExperimentalModeSetSpeed", "RainbowMode", "HomeShowActiveModel", "bookmark"]
