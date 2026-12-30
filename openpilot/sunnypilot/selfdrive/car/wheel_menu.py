@@ -4,12 +4,15 @@ Copyright (c) 2026-, Zeph Leggett.
 This file is part of zoompilot and is licensed under the MIT License.
 See the LICENSE.md file in the root directory for more details.
 
-The wheel menu: a few zoompilot settings and actions picked from the steering wheel, shown semi-transparent over
-the camera view so the road stays in sight.
+The wheel menu: four favorite settings (chosen in sunnylink, from those it lets you change while driving) and the
+bookmark, picked from the steering wheel and shown semi-transparent over the camera view so the road stays in sight.
 
   - Hold the distance button OPEN_FRAMES (0.5 s, the hold that switched Set Speed Assist) and the menu opens.
-  - Up and down move through it; a press of the distance button picks the highlighted item.
-  - With nothing pressed for IDLE_FRAMES (4 s), or once something is picked, it closes.
+  - Up and down move through it; a press of the distance button picks the highlighted favorite. A toggle switches,
+    the bookmark drops, and the menu closes.
+  - A favorite with a range or options (Stop position, Personality, ...) opens it instead: up and down step its
+    value, a distance press saves it. Nothing is written until then.
+  - With nothing pressed for IDLE_FRAMES (4 s) it closes; a value being adjusted is dropped, not saved.
 
 Runs in card, before the cruise speed sees the buttons: while the menu is open, presses of the speed buttons (and
 their releases) are taken out of carState, so the set speed never moves and a press can't engage. A release of a
@@ -19,11 +22,10 @@ menu's: the follow distance still steps on a short press, and selfdrived's own h
 
 Only with openpilot longitudinal: on a car whose own cruise reads the buttons, it would still see the presses.
 """
-from dataclasses import dataclass
-
 from opendbc.car import structs
-from openpilot.common.params import Params
+from openpilot.common.params import Params, ParamKeyType
 from openpilot.common.swaglog import cloudlog
+from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import Entry, favorites, load_catalog, step_value
 
 ButtonType = structs.CarState.ButtonEvent.Type
 
@@ -38,23 +40,6 @@ DOWN = (ButtonType.decelCruise, ButtonType.setCruise)
 SPEED_BUTTONS = UP + DOWN
 
 
-@dataclass(frozen=True)
-class Item:
-  key: str
-  label: str
-  param: str | None = None   # a bool setting the pick switches; None for an action the UI carries out
-
-
-# In menu order. Set Speed Assist is first: the hold that opens the menu used to switch it.
-ITEMS = (
-  Item("setSpeedAssist", "Set Speed Assist", "ExperimentalModeSetSpeed"),
-  Item("rainbow", "Rainbow mode", "RainbowMode"),
-  Item("homeModel", "Model on home screen", "HomeShowActiveModel"),
-  Item("bookmark", "Drop a bookmark"),
-)
-BOOKMARK = next(i for i, item in enumerate(ITEMS) if item.key == "bookmark")
-
-
 def _event(button_type, pressed: bool):
   return structs.CarState.ButtonEvent(pressed=bool(pressed), type=button_type)
 
@@ -66,25 +51,54 @@ def _copies(events) -> list:
   return [_event(be.type, be.pressed) for be in events]
 
 
+def read_value(params, entry: Entry):
+  if entry.kind == "toggle":
+    return params.get_bool(entry.key)
+  return params.get(entry.key, return_default=True)
+
+
+def write_value(params, entry: Entry, value) -> None:
+  """Write in the setting's own type (a FLOAT setting gets a float, an INT one an int)."""
+  if entry.kind == "toggle":
+    params.put_bool(entry.key, bool(value))
+    return
+  t = params.get_type(entry.key) if hasattr(params, "get_type") else None
+  if t == ParamKeyType.INT:
+    value = int(round(float(value)))
+  elif t == ParamKeyType.FLOAT:
+    value = float(value)
+  params.put(entry.key, value)
+
+
 class WheelMenu:
-  def __init__(self, CP: structs.CarParams, params: Params | None = None):
+  def __init__(self, CP: structs.CarParams, params: Params | None = None, catalog: dict[int, Entry] | None = None):
     self.long = CP.openpilotLongitudinalControl
     self.params = params or Params()
     self.frame = 0
     self.enabled = False
-    self._read_params()
+    self.items: list[Entry] = []
     self.open = False
     self.index = 0
     self.idle = 0
     self.gap_held = 0           # frames the distance button has been down, 0 while up
     self.gap_owned = False      # this distance press opened the menu: its release picks nothing
     self.owned: set = set()     # speed buttons pressed while open: their releases are the menu's too
-    self.picked = -1
-    self.picked_frames = 0
+    self.adjusting = False      # a favorite with a range or options is open: up and down step `pending`
+    self.pending = None
+    self.picked = -1            # the slot last picked, for the UI's note
+    self.picked_frames = 0xFFFF
     self.failed = False
+    try:  # built in card's __init__: a fault here must leave the menu off, never stop card from starting
+      self.catalog = catalog if catalog is not None else load_catalog()
+      self._read_params()
+    except Exception:
+      cloudlog.exception("wheel menu failed to start, off for this drive")
+      self.catalog, self.failed = {}, True
 
   def _read_params(self) -> None:
     self.enabled = self.long and self.params.get_bool(PARAM)
+    if not self.open:  # never change the list under someone using it
+      self.items = favorites(self.params, self.catalog)
 
   def safe_update(self, CS, wm_msg, long_ready: bool) -> None:
     """update() and fill() for card: a fault here turns the menu off for the drive and leaves the buttons as the
@@ -140,8 +154,9 @@ class WheelMenu:
 
     if self.gap_held and not gap_released:
       self.gap_held += 1
-      if not self.open and self.gap_held >= OPEN_FRAMES and CS.cruiseState.available:
+      if not self.open and self.gap_held >= OPEN_FRAMES and CS.cruiseState.available and self.items:
         self.open, self.index, self.idle, self.gap_owned = True, 0, 0, True
+        self.adjusting, self.pending = False, None
 
     if gap_released:
       held = self.gap_held
@@ -158,28 +173,46 @@ class WheelMenu:
       pressed_now = self.gap_held or self.owned
       self.idle = 0 if pressed_now else self.idle + 1
       if self.idle >= IDLE_FRAMES or not CS.cruiseState.available:
-        self._close()
+        self._close()               # an adjustment not saved is dropped
 
     if events_out != [] or len(CS.buttonEvents):
       CS.buttonEvents = events_out  # fresh copies only (_copies)
 
   def _move(self, step: int) -> None:
-    self.index = (self.index + step) % len(ITEMS)
+    """step: -1 for up, +1 for down. In the list, up moves up; adjusting, up raises the value."""
     self.idle = 0
+    if self.adjusting:
+      self.pending = step_value(self.items[self.index], self.pending, -step)
+      return
+    self.index = (self.index + step) % len(self.items)
 
   def _pick(self) -> None:
-    item = ITEMS[self.index]
-    if item.param is not None:
-      self.params.put_bool(item.param, not self.params.get_bool(item.param))  # written off this thread
+    entry = self.items[self.index]
+    if self.adjusting:
+      write_value(self.params, entry, self.pending)
+      self._picked()
+      return
+    if entry.adjustable:
+      self.adjusting, self.pending, self.idle = True, read_value(self.params, entry), 0
+      return
+    if entry.kind == "toggle":
+      write_value(self.params, entry, not read_value(self.params, entry))
+    self._picked()                  # the bookmark is the UI's to send
+
+  def _picked(self) -> None:
     self.picked, self.picked_frames = self.index, 0
     self._close()
 
   def _close(self) -> None:
     self.open = False
     self.idle = 0
+    self.adjusting, self.pending = False, None
 
   def fill(self, wm) -> None:
     wm.open = self.open
     wm.index = self.index
     wm.picked = self.picked if self.picked_frames < PICKED_SHOW_FRAMES else -1
     wm.pickedFrames = self.picked_frames
+    wm.favorites = [e.id for e in self.items]
+    wm.adjusting = self.adjusting
+    wm.pending = float(self.pending) if self.adjusting and self.pending is not None else 0.0

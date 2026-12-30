@@ -26,9 +26,9 @@ class DrivingLayoutMici(NavScroller):
                                              "Only above 31 mph (50 km/h), with no turn signal.")
     always_on_dm_toggle = BigParamControl("always-on driver monitor", "AlwaysOnDM", description="Monitor the driver even when sunnypilot is not engaged.")
     wheel_menu_toggle = BigParamControl("steering wheel menu", "WheelMenu",
-                                        description="Hold the distance button for a menu over the road.\n" +
+                                        description="Hold the distance button for your 4 favorites over the road.\n" +
                                                     "Up and down move, the distance button picks.\n" +
-                                                    "Closes after 4 seconds without a press.")
+                                                    "Choose them in sunnylink. Closes after 4 s.")
     enable_openpilot = BigParamControl("enable sunnypilot", "OpenpilotEnabledToggle", toggle_callback=restart_needed_callback,
                                        description="Enable to use sunnypilot driver assistance.\n" +
                                                    "Disable to use your car's stock driver assistance.")

@@ -1,0 +1,55 @@
+"""The wheel menu's favorites: only settings sunnylink lets you change while driving, and sunnylink's pickers offer
+exactly them."""
+import json
+
+from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import (BOOKMARK_ID, FAVORITE_PARAMS, IDS, changeable_in_motion,
+                                                                    load_catalog, settings_meta, step_value, value_text)
+
+
+def test_every_favorite_is_changeable_in_motion_by_sunnylinks_own_rules():
+  meta = settings_meta()
+  for i, key in IDS.items():
+    if i == BOOKMARK_ID:
+      continue
+    assert key in meta, f"{key} is no longer a sunnylink setting"
+    assert changeable_in_motion(meta[key]), f"{key} can't be changed while driving: it can't be a favorite"
+
+
+def test_offroad_or_not_engaged_or_onroad_cycle_settings_are_refused():
+  assert not changeable_in_motion({"widget": "toggle", "enablement": [{"type": "offroad_only"}]})
+  assert not changeable_in_motion({"widget": "toggle", "enablement": [{"type": "any", "rules": [{"type": "not_engaged"}]}]})
+  assert not changeable_in_motion({"widget": "toggle", "needs_onroad_cycle": True})
+
+
+def test_the_catalog_has_them_all_and_the_menu_itself_isnt_one():
+  catalog = load_catalog()
+  assert set(catalog) == set(IDS)
+  assert "WheelMenu" not in {e.key for e in catalog.values()}
+  assert all(not k.startswith("WheelMenuFavorite") for k in IDS.values())
+
+
+def test_sunnylinks_favorite_pickers_offer_exactly_the_catalog():
+  meta = settings_meta()
+  catalog = load_catalog()
+  for param in FAVORITE_PARAMS:
+    values = {o["value"] for o in meta[param]["options"]}
+    assert values == set(catalog), param
+    labels = {o["value"]: o["label"] for o in meta[param]["options"]}
+    assert all(labels[i] == e.label for i, e in catalog.items())
+
+
+def test_values_read_and_step():
+  c = load_catalog()
+  stop, personality, offset = c[7], c[5], c[32]
+  assert value_text(stop, -3) == "-3 ft" and value_text(offset, 0.05) == "0.05 m"
+  assert value_text(personality, 1) == "Standard" and value_text(c[2], True) == "on"
+  assert step_value(stop, 5, 1) == 5 and step_value(stop, -3, -1) == -3
+  assert step_value(personality, 0, -1) == 0
+
+
+def test_a_missing_settings_file_leaves_only_the_bookmark(tmp_path):
+  assert set(load_catalog(str(tmp_path / "none.json"))) == {BOOKMARK_ID}
+  bad = tmp_path / "bad.json"
+  bad.write_text("{")
+  assert set(load_catalog(str(bad))) == {BOOKMARK_ID}
+  json.dumps({})

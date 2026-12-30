@@ -891,9 +891,12 @@ struct CarStateZP @0xc879af11c43cb400 {
 
   struct WheelMenu {
     open @0 :Bool;
-    index @1 :UInt8;    # the highlighted item in wheel_menu.ITEMS
-    picked @2 :Int8;    # the item last picked, -1 none: the UI shows its new state for a moment
+    index @1 :UInt8;    # the highlighted row
+    picked @2 :Int8;    # the row last picked, -1 none: the UI shows its new state for a moment
     pickedFrames @3 :UInt16;  # card frames (100 Hz) since it was picked
+    favorites @4 :List(UInt8);  # the rows: wheel_menu_catalog ids, in order
+    adjusting @5 :Bool;         # the highlighted favorite's value is being stepped
+    pending @6 :Float32;        # that value, not yet saved
   }
 
   struct CoastModel {

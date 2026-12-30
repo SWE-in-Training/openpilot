@@ -4,9 +4,18 @@ from types import SimpleNamespace as NS
 
 from opendbc.car import structs
 from openpilot.sunnypilot.selfdrive.car import wheel_menu as wm
-from openpilot.sunnypilot.selfdrive.car.wheel_menu import ITEMS, WheelMenu
+from openpilot.common.params import ParamKeyType
+from openpilot.sunnypilot.selfdrive.car.wheel_menu import WheelMenu
+from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import BOOKMARK_ID, load_catalog
 
 BT = structs.CarState.ButtonEvent.Type
+
+
+TYPES = {"StopSignDistance": ParamKeyType.INT, "LongitudinalPersonality": ParamKeyType.INT,
+         "CameraOffset": ParamKeyType.FLOAT}
+DEFAULTS = {"WheelMenuFavorite1": 1, "WheelMenuFavorite2": 2, "WheelMenuFavorite3": 3, "WheelMenuFavorite4": 4,
+            "StopSignDistance": 0, "LongitudinalPersonality": 1, "CameraOffset": 0.0}
+CATALOG = load_catalog()
 
 
 class FakeParams:
@@ -16,8 +25,17 @@ class FakeParams:
   def get_bool(self, key):
     return bool(self.values.get(key, False))
 
+  def get(self, key, return_default=False):
+    return self.values.get(key, DEFAULTS.get(key) if return_default else None)
+
+  def get_type(self, key):
+    return TYPES.get(key, ParamKeyType.BOOL)
+
   def put_bool(self, key, val, block=False):
     self.values[key] = bool(val)
+
+  def put(self, key, val, block=False):
+    self.values[key] = val
 
 
 def cs(*events, available=True):
@@ -26,7 +44,7 @@ def cs(*events, available=True):
 
 
 def menu(**values):
-  return WheelMenu(NS(openpilotLongitudinalControl=True), FakeParams(**values))
+  return WheelMenu(NS(openpilotLongitudinalControl=True), FakeParams(**values), CATALOG)
 
 
 def step(m, *events, long_ready=True, available=True):
@@ -68,7 +86,7 @@ def test_up_and_down_move_it_and_never_reach_the_cruise_speed():
   assert step(m, (BT.decelCruise, True)) == [] and m.index == 1
   assert step(m, (BT.decelCruise, False)) == []  # the release would have changed the speed
   assert step(m, (BT.accelCruise, True), (BT.accelCruise, False)) == [] and m.index == 0
-  assert step(m, (BT.resumeCruise, True)) == [] and m.index == len(ITEMS) - 1  # wraps
+  assert step(m, (BT.resumeCruise, True)) == [] and m.index == len(m.items) - 1  # wraps
   assert step(m, (BT.resumeCruise, False)) == []
   assert step(m, (BT.setCruise, True), (BT.setCruise, False)) == [] and m.index == 0  # set can't engage either
 
@@ -84,7 +102,7 @@ def test_a_distance_press_picks_and_closes():
   m = menu(RainbowMode=False)
   hold_open(m)
   step(m, (BT.decelCruise, True), (BT.decelCruise, False))
-  assert ITEMS[m.index].param == "RainbowMode"
+  assert m.items[m.index].key == "RainbowMode"
   assert step(m, (BT.gapAdjustCruise, True)) == []
   assert step(m, (BT.gapAdjustCruise, False)) == []
   assert not m.open and m.params.values["RainbowMode"] is True
@@ -101,12 +119,12 @@ def test_the_first_item_is_set_speed_assist():
 def test_a_bookmark_pick_is_left_to_the_ui():
   m = menu()
   hold_open(m)
-  for _ in range(wm.BOOKMARK):
+  for _ in range(3):
     step(m, (BT.decelCruise, True), (BT.decelCruise, False))
   step(m, (BT.gapAdjustCruise, True), (BT.gapAdjustCruise, False))
   w = NS()
   m.fill(w)
-  assert not w.open and w.picked == wm.BOOKMARK and w.pickedFrames == 0
+  assert not w.open and w.picked == 3 and w.pickedFrames == 0 and w.favorites[3] == BOOKMARK_ID
 
 
 def test_it_closes_after_4_s_with_nothing_pressed():
@@ -211,3 +229,105 @@ def test_a_fault_on_a_capnp_car_state_leaves_the_presses_intact():
   c = capnp_cs((BT.decelCruise, True))
   m.safe_update(c, NS(), True)
   assert [(str(be.type), be.pressed) for be in c.buttonEvents] == [("decelCruise", True)]
+
+
+def pick(m):
+  step(m, (BT.gapAdjustCruise, True))
+  step(m, (BT.gapAdjustCruise, False))
+
+
+def press(m, t):
+  step(m, (t, True))
+  step(m, (t, False))
+
+
+def test_the_favorites_come_from_their_settings_and_fall_back_to_defaults():
+  m = menu(WheelMenuFavorite1=7, WheelMenuFavorite2=999, WheelMenuFavorite3=5)
+  assert [e.key for e in m.items] == ["StopSignDistance", "RainbowMode", "LongitudinalPersonality", "bookmark"]
+
+
+def test_a_range_favorite_opens_steps_and_saves_only_on_a_distance_press():
+  m = menu(WheelMenuFavorite1=7, StopSignDistance=0)  # Stop position, -3..5 ft
+  hold_open(m)
+  pick(m)
+  assert m.open and m.adjusting and m.pending == 0
+  press(m, BT.accelCruise)                  # up raises it
+  press(m, BT.accelCruise)
+  press(m, BT.decelCruise)
+  assert m.pending == 1 and m.params.values["StopSignDistance"] == 0  # nothing written yet
+  pick(m)
+  assert not m.open and m.params.values["StopSignDistance"] == 1 and isinstance(m.params.values["StopSignDistance"], int)
+
+
+def test_a_range_stops_at_its_ends():
+  m = menu(WheelMenuFavorite1=7, StopSignDistance=4)
+  hold_open(m)
+  pick(m)
+  for _ in range(5):
+    press(m, BT.accelCruise)
+  assert m.pending == 5
+  for _ in range(20):
+    press(m, BT.decelCruise)
+  assert m.pending == -3
+
+
+def test_an_adjustment_left_alone_is_dropped_not_saved():
+  m = menu(WheelMenuFavorite1=7, StopSignDistance=0)
+  hold_open(m)
+  pick(m)
+  press(m, BT.accelCruise)
+  for _ in range(wm.IDLE_FRAMES + 2):
+    step(m)
+  assert not m.open and not m.adjusting and m.params.values["StopSignDistance"] == 0
+
+
+def test_cancel_drops_an_adjustment():
+  m = menu(WheelMenuFavorite1=7, StopSignDistance=0)
+  hold_open(m)
+  pick(m)
+  press(m, BT.accelCruise)
+  step(m, (BT.cancel, True))
+  assert not m.open and m.params.values["StopSignDistance"] == 0
+
+
+def test_a_choice_favorite_steps_through_its_options():
+  m = menu(WheelMenuFavorite1=5, LongitudinalPersonality=1)  # Personality: Aggressive 0, Standard 1, Relaxed 2
+  hold_open(m)
+  pick(m)
+  press(m, BT.accelCruise)
+  assert m.pending == 2
+  press(m, BT.accelCruise)
+  assert m.pending == 2                     # stops at the end, no wrap to Aggressive
+  pick(m)
+  assert m.params.values["LongitudinalPersonality"] == 2
+
+
+def test_a_float_range_writes_a_float():
+  m = menu(WheelMenuFavorite1=32, CameraOffset=0.0)  # Camera offset, -0.35..0.35 m by 0.01
+  hold_open(m)
+  pick(m)
+  press(m, BT.accelCruise)
+  pick(m)
+  assert m.params.values["CameraOffset"] == 0.01 and isinstance(m.params.values["CameraOffset"], float)
+
+
+def test_the_list_never_changes_while_open():
+  m = menu()
+  hold_open(m)
+  m.params.values["WheelMenuFavorite1"] = 7
+  m._read_params()
+  assert m.items[0].key == "ExperimentalModeSetSpeed"
+  step(m, (BT.cancel, True))
+  m._read_params()
+  assert m.items[0].key == "StopSignDistance"
+
+
+def test_a_fault_while_starting_leaves_it_off_not_card():
+  class Broken(FakeParams):
+    def get_bool(self, key):
+      raise RuntimeError("bug")
+  m = WheelMenu(NS(openpilotLongitudinalControl=True), Broken(), CATALOG)
+  assert m.failed
+  c = cs((BT.decelCruise, True))
+  m.safe_update(c, NS(), True)
+  assert [(be.type, be.pressed) for be in c.buttonEvents] == [(BT.decelCruise, True)]

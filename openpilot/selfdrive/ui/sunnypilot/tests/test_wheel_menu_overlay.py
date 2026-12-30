@@ -22,8 +22,12 @@ class SM(dict):
   pass
 
 
-def wheel(open_=False, index=0, picked=-1, picked_frames=0xFFFF):
-  return SM(carStateSP=NS(zoompilot=NS(wheelMenu=NS(open=open_, index=index, picked=picked, pickedFrames=picked_frames))))
+FAVS = [1, 2, 3, 4]
+
+
+def wheel(open_=False, index=0, picked=-1, picked_frames=0xFFFF, favorites=None, adjusting=False, pending=0.0):
+  return SM(carStateSP=NS(zoompilot=NS(wheelMenu=NS(open=open_, index=index, picked=picked, pickedFrames=picked_frames,
+                                                    favorites=favorites or FAVS, adjusting=adjusting, pending=pending))))
 
 
 @pytest.fixture
@@ -42,12 +46,11 @@ def _draw(o, w, h):
 
 @pytest.mark.parametrize("w,h", SIZES)
 def test_it_draws_open_picked_and_closed(overlay, w, h):
-  from openpilot.sunnypilot.selfdrive.car.wheel_menu import ITEMS
   o, _, ui_state, mp = overlay
-  for i in range(len(ITEMS)):
+  for i in range(len(FAVS)):
     mp.setattr(ui_state, "sm", wheel(True, i), raising=False)
     _draw(o, w, h)
-  for i in range(len(ITEMS)):
+  for i in range(len(FAVS)):
     mp.setattr(ui_state, "sm", wheel(False, 0, i, 10), raising=False)
     _draw(o, w, h)
   mp.setattr(ui_state, "sm", wheel(), raising=False)
@@ -56,7 +59,7 @@ def test_it_draws_open_picked_and_closed(overlay, w, h):
 
 
 def test_a_picked_bookmark_is_sent_once(overlay):
-  from openpilot.sunnypilot.selfdrive.car.wheel_menu import BOOKMARK
+  BOOKMARK = 3
   o, sent, ui_state, mp = overlay
   for frames in (0, 1, 2, 3):
     mp.setattr(ui_state, "sm", wheel(False, 0, BOOKMARK, frames), raising=False)
@@ -106,9 +109,7 @@ def test_both_onroad_views_build_with_it(params, monkeypatch):
 def test_its_text_is_big_inside_the_view_and_never_overlaps(overlay, monkeypatch, w, h, open_):
   # first drive (0000004f): the menu's text needed to be at least twice as large, 3x if it fits
   from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
-  from openpilot.sunnypilot.selfdrive.car.wheel_menu import ITEMS
   o, _, ui_state, mp = overlay
-  o._states = {item.param: True for item in ITEMS if item.param}
   mp.setattr(ui_state, "sm", wheel(open_, 2, -1 if open_ else 2, 5), raising=False)
   drawn = Drawn(monkeypatch)
   _draw(o, w, h)
@@ -144,9 +145,7 @@ def test_it_steps_aside_for_any_alert(overlay, monkeypatch):
 @pytest.mark.parametrize("w,h", SIZES)
 def test_the_state_is_on_a_solid_pill_beside_its_label(overlay, monkeypatch, w, h):
   import raylib_nb as rl
-  from openpilot.sunnypilot.selfdrive.car.wheel_menu import ITEMS
   o, _, ui_state, mp = overlay
-  o._states = {item.param: i % 2 == 0 for i, item in enumerate(ITEMS) if item.param}
   mp.setattr(ui_state, "sm", wheel(True, 0), raising=False)
   pills = []
   rounded = rl.draw_rectangle_rounded
@@ -157,6 +156,48 @@ def test_the_state_is_on_a_solid_pill_beside_its_label(overlay, monkeypatch, w, 
     rounded(rect, roundness, segments, color)
   mp.setattr(rl, "draw_rectangle_rounded", record)
   _draw(o, w, h)
-  assert len(pills) == sum(1 for item in ITEMS if item.param)
+  assert len(pills) == 3  # three settings and the bookmark, which has none
   for x0, y0, x1, y1 in pills:
     assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h
+
+
+LONGEST = [32, 13, 33, 47]  # Camera offset, Limit offset, Onroad brightness, Developer UI: long labels and values
+
+
+@pytest.mark.parametrize("w,h", SIZES)
+@pytest.mark.parametrize("favorites", [FAVS, [7, 5, 32, 4], LONGEST])
+def test_any_favorites_fit_and_never_overlap(overlay, monkeypatch, w, h, favorites):
+  from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
+  o, _, ui_state, mp = overlay
+  for adjusting in (False, True):
+    mp.setattr(ui_state, "sm", wheel(True, 0, favorites=favorites, adjusting=adjusting, pending=0.0), raising=False)
+    drawn = Drawn(monkeypatch)
+    _draw(o, w, h)
+    assert drawn.texts and not o._failed
+    for t, x0, y0, x1, y1 in drawn.texts:
+      assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h, (t, x0, y0, x1, y1)
+    boxes = [b[1:] for b in drawn.texts]
+    for i, a in enumerate(boxes):
+      for b in boxes[i + 1:]:
+        assert a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], "texts overlap"
+
+
+def test_adjusting_shows_the_unsaved_value_and_the_hint(overlay, monkeypatch):
+  from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
+  o, _, ui_state, mp = overlay
+  mp.setattr(ui_state, "sm", wheel(True, 0, favorites=[7, 2, 3, 4], adjusting=True, pending=2.0), raising=False)
+  drawn = Drawn(monkeypatch)
+  _draw(o, 2160, 1080)
+  texts = [t for t, *_ in drawn.texts]
+  assert "2 ft" in texts and any("distance saves" in t for t in texts)
+  mp.setattr(ui_state, "sm", wheel(True, 0, favorites=[5, 2, 3, 4], adjusting=True, pending=2.0), raising=False)
+  drawn.texts.clear()
+  _draw(o, 2160, 1080)
+  assert "Relaxed" in [t for t, *_ in drawn.texts]
+
+
+def test_an_unknown_favorite_id_is_skipped(overlay):
+  o, _, ui_state, mp = overlay
+  mp.setattr(ui_state, "sm", wheel(True, 0, favorites=[250, 2, 3, 4]), raising=False)
+  _draw(o, 800, 400)
+  assert not o._failed
