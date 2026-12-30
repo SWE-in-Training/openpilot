@@ -262,7 +262,7 @@ def test_more_than_four_favorites_scroll_to_keep_the_selection_on_screen(overlay
     _draw(o, w, h)
     shown = [t[0] for t in drawn.texts if t[0] in labels]
     assert len(shown) == wm_mod.VISIBLE_ROWS and labels[index] in shown, (index, shown)
-    for t, x0, y0, x1, y1 in drawn.texts:
+    for _t, x0, y0, x1, y1 in drawn.texts:
       assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h
     sizes.add(round(o._menu_size(o._rect, [o._catalog[i] for i in eight]), 3))
   assert len(sizes) == 1  # scrolling never resizes it
