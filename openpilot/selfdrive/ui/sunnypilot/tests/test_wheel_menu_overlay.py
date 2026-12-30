@@ -194,7 +194,7 @@ LONGEST = [32, 13, 33, 47]  # Camera offset, Limit offset, Onroad brightness, De
 
 
 @pytest.mark.parametrize("w,h", SIZES)
-@pytest.mark.parametrize("favorites", [FAVS, [7, 5, 32, 4], LONGEST])
+@pytest.mark.parametrize("favorites", [FAVS, [7, 5, 32, 4], LONGEST, [7, 4], [32]])  # None slots: fewer rows
 def test_any_favorites_fit_and_never_overlap(overlay, monkeypatch, w, h, favorites):
   from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
   o, _, ui_state, mp = overlay

@@ -51,8 +51,10 @@ sections:
     - key: WheelMenuFavorite1
       widget: option
       title: Favorite 1 (top row)
-      description: The top row of the steering wheel menu. Only settings that can be changed while driving are offered. A favorite with a range or options opens when picked; up and down change it and the distance button saves it.
+      description: The top row of the steering wheel menu. None leaves a slot out and the rows below move up. Only settings that can be changed while driving are offered. A favorite with a range or options opens when picked; up and down change it and the distance button saves it.
       options:
+      - value: 0
+        label: "None"
       - value: 4
         label: "Drop a bookmark"
       - value: 45
@@ -177,6 +179,8 @@ sections:
       title: Favorite 2
       description: Row 2 of the steering wheel menu.
       options:
+      - value: 0
+        label: "None"
       - value: 4
         label: "Drop a bookmark"
       - value: 45
@@ -301,6 +305,8 @@ sections:
       title: Favorite 3
       description: Row 3 of the steering wheel menu.
       options:
+      - value: 0
+        label: "None"
       - value: 4
         label: "Drop a bookmark"
       - value: 45
@@ -425,6 +431,8 @@ sections:
       title: Favorite 4 (bottom row)
       description: Row 4 of the steering wheel menu.
       options:
+      - value: 0
+        label: "None"
       - value: 4
         label: "Drop a bookmark"
       - value: 45

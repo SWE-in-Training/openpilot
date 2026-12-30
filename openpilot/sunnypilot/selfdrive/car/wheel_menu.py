@@ -140,7 +140,7 @@ class WheelMenu:
     if self.frame % PARAMS_FRAMES == 0:
       self._read_params()
     self.picked_frames = min(self.picked_frames + 1, 0xFFFF)
-    if not (self.enabled and long_ready):
+    if not (self.enabled and long_ready and self.items):  # every favorite set to None: as if it were off
       if self.open or self.gap_held or self.owned:
         self._close()
         self.gap_held, self.gap_owned, self.owned = 0, False, set()

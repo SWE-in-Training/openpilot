@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 SETTINGS_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sunnylink", "settings_ui.json")
 FAVORITE_PARAMS = ("WheelMenuFavorite1", "WheelMenuFavorite2", "WheelMenuFavorite3", "WheelMenuFavorite4")
 BOOKMARK_ID = 4
+NONE_ID = 0  # a slot left empty: the menu shows only the others, with no gap
 BOOKMARK_KEY = "bookmark"
 NOT_IN_MOTION = ("offroad_only", "not_engaged")
 
@@ -146,13 +147,16 @@ def load_catalog(path: str = SETTINGS_JSON) -> dict[int, Entry]:
 
 
 def favorites(params, catalog: dict[int, Entry]) -> list[Entry]:
-  """The four favorites, in order; a slot set to an id that isn't (or is no longer) eligible takes its default."""
+  """The favorites, in order, less any slot set to None (NONE_ID): the rows below move up, no gap. A slot set to an
+  id that isn't (or is no longer) eligible takes its default."""
   out = []
   for slot, param in enumerate(FAVORITE_PARAMS):
     try:
-      i = int(params.get(param, return_default=True) or 0)
+      i = int(params.get(param, return_default=True))
     except (TypeError, ValueError):
-      i = 0
+      i = -1
+    if i == NONE_ID:
+      continue
     out.append(catalog.get(i) or catalog.get(DEFAULT_FAVORITES[slot]) or catalog[BOOKMARK_ID])
   return out
 

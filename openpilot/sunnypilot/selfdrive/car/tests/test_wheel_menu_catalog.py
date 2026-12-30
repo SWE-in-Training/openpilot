@@ -2,7 +2,7 @@
 exactly them."""
 import json
 
-from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import (BOOKMARK_ID, FAVORITE_PARAMS, IDS, changeable_in_motion,
+from openpilot.sunnypilot.selfdrive.car.wheel_menu_catalog import (NONE_ID, BOOKMARK_ID, FAVORITE_PARAMS, IDS, changeable_in_motion,
                                                                     load_catalog, settings_meta, step_value, value_text)
 
 
@@ -32,10 +32,11 @@ def test_sunnylinks_favorite_pickers_offer_exactly_the_catalog():
   meta = settings_meta()
   catalog = load_catalog()
   for param in FAVORITE_PARAMS:
-    values = {o["value"] for o in meta[param]["options"]}
-    assert values == set(catalog), param
+    values = [o["value"] for o in meta[param]["options"]]
+    assert values[0] == NONE_ID and set(values) == set(catalog) | {NONE_ID}, param  # None first, then the catalog
     labels = {o["value"]: o["label"] for o in meta[param]["options"]}
-    assert all(labels[i] == e.label for i, e in catalog.items())
+    assert labels[NONE_ID] == "None" and all(labels[i] == e.label for i, e in catalog.items())
+  assert NONE_ID not in IDS  # never a setting's id
 
 
 def test_values_read_and_step():

@@ -382,3 +382,26 @@ def test_card_passes_the_speed_limit_state():
   c = cs()
   m.safe_update(c, NS(), True, NS(speedLimit=NS(assist=NS(state=states.preActive))))
   assert not m.open and not m.failed
+
+
+# None in a slot: that row is left out and the others move up, no gap
+def test_a_slot_set_to_none_is_left_out_and_the_rest_move_up():
+  m = menu(WheelMenuFavorite1=0, WheelMenuFavorite2=7, WheelMenuFavorite3=0, WheelMenuFavorite4=4)
+  assert [e.key for e in m.items] == ["StopSignDistance", "bookmark"]
+  hold_open(m)
+  press(m, BT.decelCruise)
+  assert m.index == 1
+  press(m, BT.decelCruise)
+  assert m.index == 0  # wraps over two rows, not four
+
+
+def test_every_slot_none_is_as_if_the_menu_were_off():
+  m = menu(WheelMenuFavorite1=0, WheelMenuFavorite2=0, WheelMenuFavorite3=0, WheelMenuFavorite4=0)
+  assert m.items == []
+  out = step(m, (BT.gapAdjustCruise, True))
+  for _ in range(wm.OPEN_FRAMES + 20):
+    out += step(m)
+  out += step(m, (BT.gapAdjustCruise, False))
+  assert not m.open
+  assert out == [(BT.gapAdjustCruise, True), (BT.gapAdjustCruise, False)]  # the hold reaches selfdrived as it came
+  assert step(m, (BT.accelCruise, True), (BT.accelCruise, False)) == [(BT.accelCruise, True), (BT.accelCruise, False)]
