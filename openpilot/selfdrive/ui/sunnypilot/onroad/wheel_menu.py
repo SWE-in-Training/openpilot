@@ -28,6 +28,10 @@ HIGHLIGHT = rl.Color(255, 255, 255, 70)
 TEXT = rl.Color(255, 255, 255, 230)
 DIM = rl.Color(255, 255, 255, 150)
 STATE_ON = rl.Color(0x5E, 0xD6, 0x8A, 230)
+TEXT_SCALE = 0.13                     # menu text, of the view's height (was 0.05: too small at a glance)
+NOTE_SCALE = 0.11                     # the note after a pick (was 0.045)
+ROW = 1.45                            # row height, in text sizes
+PAD = 0.4                             # panel padding, in text sizes
 STATES_EVERY = 15                     # frames between reads of the items' on/off states
 
 
@@ -101,30 +105,42 @@ class WheelMenuOverlay(Widget):
       return ""
     return "on" if self._states.get(item.param, False) else "off"
 
+  def _menu_size(self, rect: rl.Rectangle) -> float:
+    """Text size: TEXT_SCALE of the view's height (2.6x the first version, read at a glance), shrunk only so every
+    row fits the view's height and the longest row its width."""
+    rows = len(ITEMS)
+    size = rect.height * TEXT_SCALE
+    size = min(size, rect.height * 0.9 / (ROW * rows + 2 * PAD))
+    widest = max(measure_text_cached(self._font, item.label + "  off", 100).x for item in ITEMS) / 100
+    size = min(size, rect.width * 0.92 / (widest + 2 * PAD))
+    return max(size, 16)
+
   def _draw_menu(self, rect: rl.Rectangle, index: int) -> None:
-    size = max(int(rect.height * 0.05), 18)
-    row_h = size * 1.7
-    pad = size * 0.8
-    width = min(rect.width * 0.5, size * 18)
+    size = self._menu_size(rect)
+    row_h = size * ROW
+    pad = size * PAD
+    width = min(rect.width * 0.92, size * (max(measure_text_cached(self._font, item.label + "  off", 100).x
+                                                for item in ITEMS) / 100 + 2 * PAD))
     height = pad * 2 + row_h * len(ITEMS)
-    panel = rl.Rectangle(rect.x + (rect.width - width) / 2, rect.y + rect.height * 0.12, width, height)
-    rl.draw_rectangle_rounded(panel, 0.12, 10, PANEL)
+    panel = rl.Rectangle(rect.x + (rect.width - width) / 2, rect.y + (rect.height - height) / 2, width, height)
+    rl.draw_rectangle_rounded(panel, 0.08, 10, PANEL)
     for i, item in enumerate(ITEMS):
       row = rl.Rectangle(panel.x + pad * 0.5, panel.y + pad + i * row_h, panel.width - pad, row_h)
       if i == index:
-        rl.draw_rectangle_rounded(row, 0.3, 8, HIGHLIGHT)
+        rl.draw_rectangle_rounded(row, 0.25, 8, HIGHLIGHT)
       text_y = row.y + (row_h - size) / 2
       rl.draw_text_ex(self._font, item.label, rl.Vector2(row.x + pad * 0.5, text_y), size, 0, TEXT if i == index else DIM)
       state = self._label_state(i)
       if state:
-        sz = measure_text_cached(self._font, state, size)
+        sz = measure_text_cached(self._font, state, int(size))
         color = STATE_ON if state == "on" else DIM
         rl.draw_text_ex(self._font, state, rl.Vector2(row.x + row.width - pad * 0.5 - sz.x, text_y), size, 0, color)
 
   def _draw_note(self, rect: rl.Rectangle, picked: int) -> None:
     item = ITEMS[picked]
     text = "Bookmark saved" if picked == BOOKMARK else f"{item.label}: {self._label_state(picked)}"
-    size = max(int(rect.height * 0.045), 16)
+    size = rect.height * NOTE_SCALE
+    size = int(max(min(size, rect.width * 0.92 / max(measure_text_cached(self._font, text, 100).x / 100 + 1.4, 1)), 16))
     sz = measure_text_cached(self._font, text, size)
     pad = size * 0.7
     note = rl.Rectangle(rect.x + (rect.width - sz.x) / 2 - pad, rect.y + rect.height * 0.12, sz.x + 2 * pad, sz.y + pad)

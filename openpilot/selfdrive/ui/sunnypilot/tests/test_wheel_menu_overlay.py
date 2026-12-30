@@ -99,3 +99,26 @@ def test_both_onroad_views_build_with_it(params, monkeypatch):
   for view in (Tizi(), Mici(bookmark_callback=lambda: None)):
     render(view, 800, 400)  # offroad: the view's own path, with the menu built in
   assert Tizi().wheel_menu is not None
+
+
+@pytest.mark.parametrize("w,h", SIZES)
+@pytest.mark.parametrize("open_", [True, False])
+def test_its_text_is_big_inside_the_view_and_never_overlaps(overlay, monkeypatch, w, h, open_):
+  # first drive (0000004f): the menu's text needed to be at least twice as large, 3x if it fits
+  from openpilot.selfdrive.ui.sunnypilot.tests.helpers import Drawn
+  from openpilot.sunnypilot.selfdrive.car.wheel_menu import ITEMS
+  o, _, ui_state, mp = overlay
+  o._states = {item.param: True for item in ITEMS if item.param}
+  mp.setattr(ui_state, "sm", wheel(open_, 2, -1 if open_ else 2, 5), raising=False)
+  drawn = Drawn(monkeypatch)
+  _draw(o, w, h)
+  assert drawn.texts and not o._failed
+  for t, x0, y0, x1, y1 in drawn.texts:
+    assert 0 <= x0 and x1 <= w and 0 <= y0 and y1 <= h, (t, x0, y0, x1, y1)
+  boxes = [b[1:] for b in drawn.texts]
+  for i, a in enumerate(boxes):
+    for b in boxes[i + 1:]:
+      assert a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1], "texts overlap"
+  if w >= 2000:  # the comma 3X: at least twice the first version's 5% of the view's height
+    tallest = max(y1 - y0 for _, _, y0, _, y1 in drawn.texts) / 0.65  # ink height back to font size
+    assert tallest >= 2 * 0.05 * h
